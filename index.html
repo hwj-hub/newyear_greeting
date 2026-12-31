@@ -180,8 +180,10 @@ footer{text-align:center;font-size:12px;font-weight:600;color:var(--muted);paddi
 @media (min-width:700px){.hero .scene{height:190px}.hero h1{font-size:34px}.hero p{font-size:15.5px}}
 
 /* ══════════ 탭 ══════════ */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 18px;padding:4px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 22px;padding:4px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
 .tab{font:inherit;font-size:14px;font-weight:800;min-height:44px;padding:6px 2px;border:0;border-radius:10px;background:none;color:var(--muted);cursor:pointer;letter-spacing:-.03em}
+/* 초기화 — 첫 줄 제목과 같은 줄 오른쪽. 아래 단추 칸을 밀지 않게 아래 여백을 뺀다 */
+.rst{float:right;position:relative;z-index:1;margin:-16px 0 0 8px}.rst.arm{background:var(--accent);border-color:var(--accent);color:var(--afg)}
 .tab.on{background:var(--accent);color:var(--afg);box-shadow:var(--shadow)}
 .tab:focus-visible,.chip:focus-visible,.ab:focus-visible,.sw:focus-visible,.hl:focus-visible,.ex:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
 @media (max-width:359px){.tab{font-size:12.5px;line-height:1.25}.hero h1{font-size:26px}}
@@ -347,6 +349,7 @@ textarea.mt{display:block;width:100%;font-family:inherit;color:var(--fg);backgro
       <button class="tab" data-tab="world" type="button" role="tab" aria-selected="false">외국어로</button>
     </div>
 
+    <button class="mini rst" id="btnReset" type="button">↺ 초기화</button>
     <!-- 한 사람에게 · 답장하기 (같은 칸을 함께 쓴다) -->
     <div id="fOne">
       <div class="fld" id="kindF"><span class="fl">어떤 인사에 답하나요?</span><div class="chips two" id="kind" role="radiogroup" aria-label="받은 인사"></div></div>
@@ -490,7 +493,7 @@ textarea.mt{display:block;width:100%;font-family:inherit;color:var(--fg);backgro
   <details><summary>글자 수 옆의 바이트는 무엇인가요?</summary>
     <p>단체 문자 발송 서비스는 보통 한글 한 자를 2바이트로 세고, 90바이트가 넘으면 긴 문자로 나눠 요금이 달라져요. 서비스마다 기준이 조금씩 다르니 보내기 전에 확인하세요. 광고 문자는 받는 분의 동의와 표시 의무가 따로 있습니다.</p></details>
   <details><summary>적은 이름은 어디로 보내지나요?</summary>
-    <p>어디로도 보내지 않아요. 글과 그림은 이 브라우저 안에서 만들고, 이름과 명단은 다시 열었을 때 이어 쓰도록 이 기기에만 남습니다. 「명단 지우기」를 누르면 바로 지워져요. 앱 안에서 크롬으로 옮길 때는 작업한 내용을 주소 뒤에 붙여 넘기는데, 이 부분은 서버로 가지 않고 열리자마자 주소에서 지웁니다. 앱이 이 방법을 막으면 카드나 말투처럼 고른 항목만 주소에 담고(이 부분은 서버 기록에 남을 수 있어요), 이름과 직접 쓴 글은 담지 않고 복사해 두었다가 크롬에서 가져옵니다. 여럿이 함께 쓰는 컴퓨터라면 쓰고 나서 꼭 지우세요.</p></details>
+    <p>어디로도 보내지 않아요. 글과 그림은 이 브라우저 안에서 만들고, 이름과 명단은 다시 열었을 때 이어 쓰도록 이 기기에만 남습니다. 「초기화」를 누르면 적은 이름과 명단까지 모두 지워지고 처음 상태로 돌아가요. 앱 안에서 크롬으로 옮길 때는 작업한 내용을 주소 뒤에 붙여 넘기는데, 이 부분은 서버로 가지 않고 열리자마자 주소에서 지웁니다. 앱이 이 방법을 막으면 카드나 말투처럼 고른 항목만 주소에 담고(이 부분은 서버 기록에 남을 수 있어요), 이름과 직접 쓴 글은 담지 않고 복사해 두었다가 크롬에서 가져옵니다. 여럿이 함께 쓰는 컴퓨터라면 쓰고 나서 꼭 지우세요.</p></details>
   <details><summary>외국어 문구는 믿고 써도 되나요?</summary>
     <p>새해에 널리 쓰는 정해진 인사말을 골라 담았어요. 한글 발음은 비슷하게 옮긴 것이라 실제 소리와 조금 다릅니다. 계약이나 공식 문서에 넣는다면 그 언어를 아는 분께 한 번 보여 주세요.</p></details>
 </section>
@@ -1767,6 +1770,7 @@ const ST = {
   tab: 'one', who: 'biz', when: 'eve', style: { }, len: 3, want: [], name: '', from: '', thx: '', emo: null, kind: 'norm', seed: 1,
   list: '', mWho: 'boss', mLen: 2, rows: [], lang: 'en', rel: 'biz', card: { theme: 'auto', title: 'auto', size: 'p' }
 };
+const ST_NEW = JSON.stringify(ST);   /* 처음 상태 — 초기화할 때 쓴다 */
 const chip = (k, on, html, extra) => '<button type="button" class="chip' + (on ? ' on' : '') + '" data-k="' + k + '" role="' + (extra || 'radio') + '" aria-checked="' + !!on + '">' + html + '</button>';
 const chips = (id, list, cur) => { $(id).innerHTML = list.map(x => chip(x.k, x.k === cur, (x.e ? '<i>' + x.e + '</i>' : '') + '<span>' + esc(x.l) + (x.d ? '<small>' + esc(x.d) + '</small>' : '') + '</span>')).join(''); };
 const onChip = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('.chip,.sw'); if (b) fn(b.dataset.k); });
@@ -1943,7 +1947,27 @@ async function sendText(t) {
   copyText(t, '인사말을 복사했어요. 대화방이나 문자에 붙여 넣으세요.'); return true;
 }
 
+/* 초기화 — 보고 있던 탭만 두고 고른 것·적은 것·명단을 모두 처음으로. 이 기기에 남긴 것도 지운다 */
+function resetAll() {
+  const tab = ST.tab; Object.assign(ST, JSON.parse(ST_NEW)); ST.tab = tab; ST.when = autoWhen(new Date());
+  ['prev', 'in'].forEach(k => { try { localStorage.removeItem('newyear_greeting.' + k); } catch (e) { /* 무시 */ } });
+  try { sessionStorage.removeItem('newyear_greeting.ho'); } catch (e) { /* 무시 */ }
+  HO.url = HO.sig = ''; SEL = 0; ['name', 'from', 'thx', 'list', 'mFrom'].forEach(id => { $(id).value = ''; });
+  $('more').open = false; renderForm(); renderCardForm(); regen(); $('thAll').scrollLeft = 0;
+  if (!$('doneCard').classList.contains('hide')) $('doneX').click();
+}
+function initReset() {
+  const b = $('btnReset'), label = b.textContent; let t = 0;
+  const calm = () => { clearTimeout(t); t = 0; b.classList.remove('arm'); b.textContent = label; };
+  b.addEventListener('click', () => {
+    if (!t && HO.mine(0)) { b.classList.add('arm'); b.textContent = '지울까요?'; t = setTimeout(calm, 4000); toast('한 번 더 누르면 적은 이름과 글, 명단까지 모두 지워요.', 3800); return; }
+    calm(); resetAll(); toast('처음 상태로 돌아갔어요.');
+  });
+  document.addEventListener('click', e => { if (t && !e.target.closest('#btnReset')) calm(); });
+}
+
 function initUI() {
+  initReset();
   document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; ST.tab = b.dataset.tab; SEL = 0; if (ST.tab === 'reply' && whoOf(ST.who).quiet) ST.who = 'boss'; renderForm(); renderCardForm(); regen(); });
   const redo = () => { renderForm(); renderCardForm(); regen(true); };
   onChip('kind', k => { ST.kind = k; redo(); }); onChip('who', k => { ST.who = k; redo(); });
