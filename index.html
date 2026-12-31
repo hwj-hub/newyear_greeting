@@ -490,7 +490,7 @@ textarea.mt{display:block;width:100%;font-family:inherit;color:var(--fg);backgro
   <details><summary>글자 수 옆의 바이트는 무엇인가요?</summary>
     <p>단체 문자 발송 서비스는 보통 한글 한 자를 2바이트로 세고, 90바이트가 넘으면 긴 문자로 나눠 요금이 달라져요. 서비스마다 기준이 조금씩 다르니 보내기 전에 확인하세요. 광고 문자는 받는 분의 동의와 표시 의무가 따로 있습니다.</p></details>
   <details><summary>적은 이름은 어디로 보내지나요?</summary>
-    <p>어디로도 보내지 않아요. 글과 그림은 이 브라우저 안에서 만들고, 이름과 명단은 다시 열었을 때 이어 쓰도록 이 기기에만 남습니다. 「명단 지우기」를 누르면 바로 지워져요. 앱 안에서 크롬으로 옮길 때는 작업한 내용을 주소 뒤에 붙여 넘기는데, 이 부분은 서버로 가지 않고 열리자마자 주소에서 지웁니다. 앱이 이 방법을 막으면 내용을 복사해 두었다가 크롬에서 단추를 눌러 가져옵니다. 여럿이 함께 쓰는 컴퓨터라면 쓰고 나서 꼭 지우세요.</p></details>
+    <p>어디로도 보내지 않아요. 글과 그림은 이 브라우저 안에서 만들고, 이름과 명단은 다시 열었을 때 이어 쓰도록 이 기기에만 남습니다. 「명단 지우기」를 누르면 바로 지워져요. 앱 안에서 크롬으로 옮길 때는 작업한 내용을 주소 뒤에 붙여 넘기는데, 이 부분은 서버로 가지 않고 열리자마자 주소에서 지웁니다. 앱이 이 방법을 막으면 카드나 말투처럼 고른 항목만 주소에 담고(이 부분은 서버 기록에 남을 수 있어요), 이름과 직접 쓴 글은 담지 않고 복사해 두었다가 크롬에서 가져옵니다. 여럿이 함께 쓰는 컴퓨터라면 쓰고 나서 꼭 지우세요.</p></details>
   <details><summary>외국어 문구는 믿고 써도 되나요?</summary>
     <p>새해에 널리 쓰는 정해진 인사말을 골라 담았어요. 한글 발음은 비슷하게 옮긴 것이라 실제 소리와 조금 다릅니다. 계약이나 공식 문서에 넣는다면 그 언어를 아는 분께 한 번 보여 주세요.</p></details>
 </section>
@@ -2179,14 +2179,16 @@ function initShare() {
    · 앱 안에서는 길 세 가지를 차례로 쓴다. 2026-12-31 네이버 앱에서 # 이 두 개인 intent 주소(#w=…#Intent;)로는 크롬이 안 열렸다(다른 도구의 # 하나짜리는 열림)
        nav   googlechrome://navigate?url=… — 크롬이 뒤를 그대로 주소로 읽는다(ExternalNavigationHandler.getUrlFromSelfSchemeUrl). 못 알아듣는 앱에서 화면이 바뀌지 않게 숨은 칸에서 부른다
        hash  intent://…#w=…#Intent; — 안드로이드 표준 해석(마지막 # 기준)이면 #w=… 가 그대로 남는다
-       plain 다른 도구와 똑같은 intent 주소 — 반드시 열리는 길. 내용은 주소에 담지 않고(서버로 가면 안 된다) 복사해 두었다가 크롬에서 단추로 가져온다
+       plain 다른 도구와 같은 모양의 intent 주소 — 반드시 열리는 길. ? 뒤는 서버로 가므로 고른 항목만 짧은 표시(c=…)로 담고,
+             이름·명단·직접 쓴 글이 있으면(mine) 담지 않고 복사해 두었다가 크롬에서 읽는다(허용을 한 번 묻는다)
+     네이버 앱은 nav·hash 가 둘 다 막히는 것을 사용자 휴대폰에서 확인(2026-12-31) → plain 만 쓴다. 담을 이름이 없으면 다른 앱도 plain 하나로 넉넉하다
      화면이 넘어가면(blur·hidden) 거기서 멈추고, 통한 길을 기억해 다음에는 그 길부터 쓴다
    · 크롬은 누르는 그 순간에 부른다(기다렸다 부르면 손으로 누른 것으로 쳐 주지 않는 앱이 있다). 담을 주소는 손이 닿을 때 만들어 둔다
    · 저장은 안드로이드 크롬에 닿자마자 저절로 시작한다. 공유 창은 손으로 누른 직후에만 열리므로 한 번 더 누를 큰 단추를 보여 준다
    ════════════════════════════════════════════════════════════ */
 const REAL_CHROME = IA.android ? /Chrome\/\d/.test(UA) && !/SamsungBrowser|EdgA|OPR|OPT\/|Whale|YaBrowser|MiuiBrowser|UCBrowser|HuaweiBrowser|VivoBrowser|DuckDuckGo/i.test(UA) : /CriOS/.test(UA);
 const HO = {
-  url: '', sig: '', t: 0, now: '', gone: false, main: null, fine: null,
+  url: '', sig: '', t: 0, now: '', gone: false, asking: false, main: null, fine: null,
   /* 이미 크롬이면 옮겨도 똑같다. 앱 안이거나 글 속 칸(iframe)이면 옮길 만하다 */
   can: () => (IA.android || IA.ios) && (IA.on || window.top !== window.self || !REAL_CHROME),
   /* 그림 저장을 어떻게 할까 — here 바로 저장 · share 아이폰 공유 창의 「이미지 저장」 · move 크롬으로 */
@@ -2230,27 +2232,44 @@ const HO = {
     const url = this.quick(k); if (url) { this.leave(url, k); return Promise.resolve(); }
     return this.make(k).then(u => this.leave(u, k));
   },
-  ways() {
+  /* 주소에 담으면 안 되는 것이 있나 — 이름, 명단, 고마웠던 일, 고쳐 쓴 글. 지금 그림에 쓰이는 것만 본다(그냥 옮길 때는 모두) */
+  mine(k) {
+    const t = ST.tab, one = t === 'one' || t === 'reply', now = one ? composeSet(optOf(ST.who, { re: t === 'reply' ? ST.kind : '' }), ST.seed, 3) : [];
+    const own = [ST.name, ST.from, ST.thx].some(x => x.trim()) || one && OUT.some((x, i) => !now[i] || x.text !== now[i].text);
+    return !!((one || !k) && own || (t === 'many' || !k) && (ST.rows.length || ST.list.trim()));
+  },
+  /* 고른 항목만 담은 짧은 표시. 자리 순서를 바꾸면 uncode 도 같이 바꾼다 */
+  code() {
+    const c = ST.card, y = Object.keys(ST.style).map(w => w + '-' + ST.style[w]).join('_');
+    return [ST.tab, ST.who, ST.when, y, ST.len, ST.want.join('-'), ST.emo === null ? 'n' : +ST.emo, ST.kind, ST.seed, ST.mWho, ST.mLen, ST.lang, ST.rel, c.theme, c.title, c.size, SEL].join('.');
+  },
+  uncode(t) {
+    const a = /^[\w.-]{20,400}$/.test(t) ? t.split('.') : []; if (a.length !== 17) return null;
+    const st = {}; a[3].split('_').forEach(x => { const p = x.split('-'); if (p[1]) st[p[0]] = p[1]; });
+    return { i: +a[16], s: { tab: a[0], who: a[1], when: a[2], style: st, len: +a[4], want: a[5].split('-'), emo: a[6] === 'n' ? null : a[6] === '1', kind: a[7], seed: +a[8], mWho: a[9], mLen: +a[10], lang: a[11], rel: a[12], card: { theme: a[13], title: a[14], size: a[15] } } };
+  },
+  ways(mine) {
     if (!IA.on || IA.line || !(IA.android || IA.kakao)) return ['one'];
-    const L = IA.kakao ? ['hash', 'plain'] : IA.naver ? ['nav', 'hash', 'plain'] : ['hash', 'nav', 'plain']; let w = '';
+    if (!mine || IA.naver) return ['plain'];
+    const L = IA.kakao ? ['hash', 'plain'] : ['hash', 'nav', 'plain']; let w = '';
     try { w = sessionStorage.getItem('newyear_greeting.way'); } catch (e) { /* 처음부터 */ }
     return L.slice(Math.max(0, L.indexOf(w)));
   },
-  link(w, url, k) {
+  link(w, url, k, mine) {
     const base = url.split('#')[0];
     if (w === 'nav') return 'googlechrome://navigate?url=' + url;
-    if (w === 'plain') return externalUrl(base + (base.indexOf('?') >= 0 ? '&' : '?') + 'from=app' + (k || 0), base);
+    if (w === 'plain') return externalUrl(base + (base.indexOf('?') >= 0 ? '&' : '?') + 'from=app' + (k || 0) + (mine ? 'p' : '') + '&c=' + this.code(), base);
     return externalUrl(url, w === 'hash' ? '' : undefined) || 'googlechromes://' + url.replace(/^https?:\/\//i, '');
   },
   leave(url, k) {
     clearTimeout(this.t); this.gone = false;
     if (REAL_CHROME && !IA.on) { this.now = ''; this.open(url); toast('작업한 내용을 담아 크롬을 열어요.', 3000); return; }
-    const L = this.ways(), step = i => {
+    const mine = this.mine(k), L = this.ways(mine), step = i => {
       if (i && (this.gone || document.hidden)) return;
       if (i === L.length) { try { sessionStorage.removeItem('newyear_greeting.ho'); } catch (e) { /* 1분 뒤면 저절로 안 쓴다 */ } this.help(url, k); return; }
       this.now = L[i];
-      if (L[i] === 'plain') { copyNow(url); try { sessionStorage.setItem('newyear_greeting.ho', JSON.stringify({ t: Date.now(), u: url })); } catch (e) { /* 되돌아왔을 때만 쓴다 */ } }
-      this.open(this.link(L[i], url, k), L[i] === 'nav');
+      if (L[i] === 'plain') { if (mine) copyNow(url); try { sessionStorage.setItem('newyear_greeting.ho', JSON.stringify({ t: Date.now(), u: url })); } catch (e) { /* 되돌아왔을 때만 쓴다 */ } }
+      this.open(this.link(L[i], url, k, mine), L[i] === 'nav');
       this.t = setTimeout(() => step(i + 1), i + 1 < L.length ? 450 : 2600);
     };
     step(0);
@@ -2273,31 +2292,46 @@ const HO = {
     try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) { /* 그대로 둔다 */ }
     return m[1];
   },
-  /* 앱이 plain 길로 불렀다 — 주소 끝의 ?from=app1 표시만 읽고 지운다 */
+  /* 앱이 plain 길로 불렀다 — 주소 끝의 ?from=app1&c=… 를 읽고 지운다 */
   asked() {
-    const q = new URLSearchParams(location.search), m = /^app([012])$/.exec(q.get('from') || ''); if (!m) return -1;
-    q.delete('from'); try { history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch (e) { /* 그대로 둔다 */ }
-    return IA.on ? -1 : +m[1];
+    const q = new URLSearchParams(location.search), m = /^app([012])(p?)$/.exec(q.get('from') || ''), c = q.get('c') || ''; if (!m) return null;
+    q.delete('from'); q.delete('c'); try { history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch (e) { /* 그대로 둔다 */ }
+    return IA.on ? null : { k: +m[1], p: !!m[2], c };
   },
   /* 크롬이 없어 앱 안에서 처음 화면이 다시 열렸다 — 하던 내용을 되살려 안내로 간다 */
   returned() {
     try { const s = sessionStorage, o = JSON.parse(s.getItem('newyear_greeting.ho') || 'null'); s.removeItem('newyear_greeting.ho'); return IA.on && o && Date.now() - o.t < 60000 ? o.u.split('#w=')[1] || '' : ''; } catch (e) { return ''; }
   },
+  async fromApp(a) {
+    let o = this.uncode(a.c), s = null; if (o) try { s = this.clean(o.s); } catch (e) { o = null; }
+    if (o && !a.p) { o.k = a.k; await this.land(o, s, a.k + a.c); return; }
+    /* 이름이나 직접 쓴 글이 더 있다 — 고른 항목부터 살려 놓고, 나머지는 복사해 둔 것을 읽는다. 안드로이드 크롬은 누르지 않아도 허용을 물어 준다 */
+    if (o) { ['name', 'from', 'thx', 'list', 'rows'].forEach(x => { delete s[x]; }); Object.assign(ST, s); regen(true); renderForm(); renderCardForm(); }
+    this.ask();
+    if (!IA.android) return;
+    for (let i = 0; i < 20 && !(document.hasFocus() && !document.hidden); i++) await new Promise(r => setTimeout(r, 150));
+    if (this.asking) await this.paste(true);
+  },
   ask(again) {
+    this.asking = true;
     this.sheet({
       ic: '📋', h: again ? '내용을 가져오지 못했어요' : '작업한 내용을 가져올까요?',
-      p: again ? '위쪽 <b>주소창</b>을 길게 눌러 붙여 넣고 이동해도 그대로 이어져요.' : '앱에서 만든 내용을 복사해 두었어요. 아래 단추를 누르고, 붙여 넣어도 되는지 물으면 <b>' + (IA.ios ? '붙여넣기</b>를' : '허용</b>을') + ' 누르세요.',
-      li: [], b: again ? '다시 가져오기' : '작업한 내용 가져오기', main: () => this.paste(), f: '새로 만들기'
+      p: again ? '위쪽 <b>주소창</b>을 길게 눌러 붙여 넣고 이동해도 그대로 이어져요.' : '적은 이름과 글은 복사해 두었어요. ' + (IA.ios ? '아래 단추를 누르고 <b>붙여넣기</b>를 누르세요.' : '크롬이 물으면 <b>허용</b>을 누르세요. 묻지 않으면 아래 단추를 누르세요.'),
+      li: [], b: again ? '다시 가져오기' : '작업한 내용 가져오기', main: () => this.paste(), f: '가져오지 않고 계속하기'
     });
   },
-  async paste() {
+  async paste(auto) {
     let t = ''; try { t = await navigator.clipboard.readText(); } catch (e) { /* 허용하지 않았다 */ }
-    const m = /#w=([dp][\w-]+)\s*$/.exec(t); if (!m) { this.ask(true); return; }
-    lockInApp(false); this.main = this.fine = null; await this.arrive(m[1]);
+    const m = /#w=([dp][\w-]+)\s*$/.exec(t); if (!this.asking) return;
+    if (!m) { if (!auto) this.ask(true); return; }
+    lockInApp(false); this.asking = false; this.main = this.fine = null; await this.arrive(m[1]);
   },
   async arrive(code) {
-    let o = null, s = null;
+    let o = null, s = null; this.asking = false;
     try { o = JSON.parse(await this.dec(code)); s = this.clean(o.s); } catch (e) { toast('가져온 내용을 읽지 못했어요. 앞 화면에서 다시 옮겨 주세요.', 4600); AD.init(); return; }
+    await this.land(o, s, code);
+  },
+  async land(o, s, code) {
     /* 앱이 느려 같은 내용으로 두 번 열렸으면 두 번 저장하지 않는다 */
     const last = store('in'), sig = code.slice(-60), dup = !!last && last.s === sig && Date.now() - last.t < 8000; store('in', { t: Date.now(), s: sig });
     /* 이 브라우저에 하던 명단이 있으면 함부로 지우지 않는다 */
@@ -2328,7 +2362,7 @@ const HO = {
     $('iaGo2').textContent = o.b; $('iaGo2').classList.toggle('kko', !!o.kko); $('iaStay').textContent = o.f; $('iaStay').classList.toggle('hide', !o.f); $('iaBack').classList.toggle('hide', !o.back);
     this.main = o.main; this.fine = o.fine; lockInApp(true); $('iaGo2').focus({ preventScroll: true });
   },
-  close() { if (!document.body.classList.contains('ia-lock')) return; lockInApp(false); this.main = this.fine = null; AD.init(); },
+  close() { if (!document.body.classList.contains('ia-lock')) return; lockInApp(false); this.asking = false; this.main = this.fine = null; AD.init(); },
 
   /* 주소로 들어온 값은 아는 것만 받는다(다른 사람이 만든 주소일 수도 있다) */
   clean(s) {
@@ -2510,7 +2544,7 @@ function init() {
   document.addEventListener('focusin', adSync); document.addEventListener('focusout', () => setTimeout(adSync, 60));
   $('anchorX').addEventListener('click', () => { AD.closed = true; AD.sync(); });
   if (IA.on) $('doneInapp').classList.remove('hide');
-  if (came) HO.arrive(came); else if (app >= 0) HO.ask(); else AD.init();   /* 창이 떠 있는 동안에는 광고를 부르지 않는다(닫을 때 부른다) */
+  if (came) HO.arrive(came); else if (app) HO.fromApp(app); else AD.init();   /* 창이 떠 있는 동안에는 광고를 부르지 않는다(닫을 때 부른다) */
 }
 window.addEventListener('error', e => { (window.__errs = window.__errs || []).push(String(e.message)); });
 init();
