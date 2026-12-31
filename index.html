@@ -236,6 +236,8 @@ footer{text-align:center;font-size:12px;font-weight:600;color:var(--muted);paddi
 .btn.sm{min-height:40px;font-size:13.5px;padding:6px 13px;color:var(--accent)}
 .btn.kko{border:0;background:#fee500;color:#191919}
 .btn.kko:hover{background:#f7dc00}
+.iabtn.kko{background:#fee500;color:#191919}
+.iapic{display:block;margin:0 auto 12px;max-height:min(38vh,300px);max-width:70%;border-radius:10px;box-shadow:var(--shadow)}
 .btn:disabled{opacity:.55;cursor:default}
 
 /* ══════════ 만든 인사말 ══════════ */
@@ -278,16 +280,17 @@ textarea.mt{display:block;width:100%;font-family:inherit;color:var(--fg);backgro
 .meta{font-size:12px;font-weight:700;color:var(--muted)}
 .pv{display:flex;justify-content:center;margin:0 0 14px}
 .pv canvas{display:block;max-width:100%;max-height:440px;width:auto;height:auto;border-radius:10px;box-shadow:0 10px 26px -14px rgba(20,12,4,.7)}
-.sws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.sw{font:inherit;font-size:12px;font-weight:700;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:5px 4px 6px;cursor:pointer;letter-spacing:-.03em}
-.sw i{display:block;height:30px;border-radius:7px;margin:0 0 4px}
+.sws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.sw{font:inherit;font-size:11.5px;font-weight:700;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:5px 4px 6px;cursor:pointer;letter-spacing:-.04em;line-height:1.3;min-width:0}
+.sw i{display:block;aspect-ratio:4/5;border-radius:7px;margin:0 0 5px;overflow:hidden;background:var(--card2)}
+.sw canvas{display:block;width:100%;height:100%}
+.sw span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thh{display:flex;align-items:center;gap:6px;margin:14px 0 7px}.thh .fl{flex:1 1 auto;margin:0}
+.arr{font:inherit;font-size:20px;line-height:1;width:40px;height:36px;padding:0 0 3px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.sws.strip{grid-template-columns:none;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:82px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:3px 3px 8px;margin:0 -3px;scrollbar-width:thin}
+.wg{margin:0 0 11px}.wg>b{display:block;margin:0 0 6px;font-size:12px;font-weight:700;color:var(--muted)}
+.wg .chip{min-height:40px;padding:6px 11px;font-size:13.5px}
 .sw.on{border-color:var(--accent);background:var(--sel);color:var(--accent);font-weight:800}
-.t-dawn i{background:radial-gradient(circle at 50% 100%,#fff1cf 0 22%,transparent 24%),linear-gradient(#14203f,#9b4d5e 60%,#ffc27d)}
-.t-sheep i{background:radial-gradient(circle at 50% 78%,#d13a2b 0 34%,transparent 36%),#fbf0dd;box-shadow:inset 0 0 0 1px rgba(120,80,30,.2)}
-.t-seal i{background:#fbf8f1;box-shadow:inset 0 0 0 3px #fbf8f1,inset 0 0 0 5px #b8924a}
-.t-ink i{background:radial-gradient(circle at 76% 40%,#c83c2b 0 17%,transparent 19%),linear-gradient(#efece4 42%,#aab0b5 70%,#4b5563)}
-.t-night i{background:radial-gradient(circle at 26% 45%,#ffd16b 0 9%,transparent 24%),radial-gradient(circle at 74% 50%,#ff8f8a 0 9%,transparent 26%),#101842}
-.t-plum i{background:radial-gradient(circle at 22% 66%,#ffd9dd 0 13%,transparent 15%),radial-gradient(circle at 58% 40%,#ffd9dd 0 11%,transparent 13%),radial-gradient(circle at 80% 70%,#ffd9dd 0 13%,transparent 15%),#8f1720}
 
 /* ══════════ 안내 글 ══════════ */
 #info .card h2{display:block;font-size:19px;line-height:1.45}
@@ -300,7 +303,8 @@ textarea.mt{display:block;width:100%;font-family:inherit;color:var(--fg);backgro
 .ex:hover{border-color:var(--accent)}
 #info a{color:var(--accent)}
 #info .rel a{color:var(--fg)}
-@media (max-width:359px){#who .chip{font-size:12px;flex-direction:column;gap:1px}}
+@media (max-width:359px){#who .chip{font-size:12px;flex-direction:column;gap:1px}
+  .sw{padding:5px 1px 6px;font-size:11px}.sw i{margin:0 3px 5px}.sw span{white-space:normal;word-break:keep-all}}
 </style>
 </head>
 <body>
@@ -357,7 +361,7 @@ textarea.mt{display:block;width:100%;font-family:inherit;color:var(--fg);backgro
         <div class="fld"><span class="fl">길이</span><div class="chips seg" id="len" role="radiogroup" aria-label="길이"></div></div>
       </div>
       <details class="more" id="more"><summary>더 넣고 싶은 말 <small id="moreS"></small></summary>
-        <div class="fld"><span class="fl">꼭 넣고 싶은 말 <em>(여러 개 골라도 돼요)</em></span><div class="chips chk" id="want" role="group" aria-label="꼭 넣고 싶은 말"></div></div>
+        <div class="fld"><span class="fl">꼭 넣고 싶은 말 <em>(여러 개 골라도 돼요)</em></span><div id="want" role="group" aria-label="꼭 넣고 싶은 말"></div></div>
         <label class="inp"><span>고마웠던 일 한 가지 <em>(적으면 나만의 인사말이 돼요)</em></span><input id="thx" type="text" maxlength="60" autocomplete="off" placeholder="예: 이사할 때 도와주신 일"></label>
         <label class="tgl"><input type="checkbox" id="emo"><span>끝에 그림말 하나 넣기 <b id="emoS"></b></span></label>
       </details>
@@ -402,7 +406,8 @@ textarea.mt{display:block;width:100%;font-family:inherit;color:var(--fg);backgro
   <section class="card" id="imgCard">
     <h2><span>카드 그림</span><span class="meta" id="imgMeta">고른 인사말로 그려요</span></h2>
     <div class="pv"><canvas id="pv" width="540" height="675" role="img" aria-label="새해 인사 카드 미리보기"></canvas></div>
-    <div class="fld"><span class="fl">배경</span><div class="sws" id="themes" role="radiogroup" aria-label="카드 배경"></div></div>
+    <div class="fld" id="themes" role="radiogroup" aria-label="카드 배경"><span class="fl">추천 카드 <em id="recFor"></em></span><div class="sws" id="thRec"></div>
+      <div class="thh"><span class="fl" id="thN"></span><button type="button" class="arr" id="thL" aria-label="앞 카드 보기">‹</button><button type="button" class="arr" id="thR" aria-label="다음 카드 보기">›</button></div><div class="sws strip" id="thAll"></div></div>
     <div class="fld"><span class="fl">큰 제목</span><div class="chips tight" id="titles" role="radiogroup" aria-label="큰 제목"></div></div>
     <div class="fld"><span class="fl">크기</span><div class="chips seg" id="sizes" role="radiogroup" aria-label="그림 크기"></div></div>
     <div class="actions"><button class="btn pri grow" id="btnSave" type="button">그림 저장</button><button class="btn kko grow" id="btnKko" type="button">카카오톡 공유</button></div>
@@ -471,7 +476,7 @@ textarea.mt{display:block;width:100%;font-family:inherit;color:var(--fg);backgro
       <tr><td><b>2029년</b><br>기유년(己酉年)</td><td><b>황금 닭</b><br>닭처럼 부지런히 아침을 여는 한 해 보내세요</td></tr>
     </tbody>
   </table></div>
-  <p>「더 넣고 싶은 말」에서 <b>올해의 띠</b>를 켜면 그해에 맞는 띠 인사가 들어가요. 날짜를 보고 해를 바꾸기 때문에 내년에 열어도 그대로 쓸 수 있습니다.</p>
+  <p>「더 넣고 싶은 말」에서 <b>띠의 해</b>를 켜면 그해에 맞는 띠 인사가 들어가요. 날짜를 보고 해를 바꾸기 때문에 내년에 열어도 그대로 쓸 수 있습니다.</p>
 </section>
 
 <section class="card faq">
@@ -485,7 +490,7 @@ textarea.mt{display:block;width:100%;font-family:inherit;color:var(--fg);backgro
   <details><summary>글자 수 옆의 바이트는 무엇인가요?</summary>
     <p>단체 문자 발송 서비스는 보통 한글 한 자를 2바이트로 세고, 90바이트가 넘으면 긴 문자로 나눠 요금이 달라져요. 서비스마다 기준이 조금씩 다르니 보내기 전에 확인하세요. 광고 문자는 받는 분의 동의와 표시 의무가 따로 있습니다.</p></details>
   <details><summary>적은 이름은 어디로 보내지나요?</summary>
-    <p>어디로도 보내지 않아요. 글과 그림은 이 브라우저 안에서 만들고, 이름과 명단은 다시 열었을 때 이어 쓰도록 이 기기에만 남습니다. 「명단 지우기」를 누르면 바로 지워져요. 여럿이 함께 쓰는 컴퓨터라면 쓰고 나서 꼭 지우세요.</p></details>
+    <p>어디로도 보내지 않아요. 글과 그림은 이 브라우저 안에서 만들고, 이름과 명단은 다시 열었을 때 이어 쓰도록 이 기기에만 남습니다. 「명단 지우기」를 누르면 바로 지워져요. 앱 안에서 크롬으로 옮길 때는 작업한 내용을 주소 뒤에 붙여 넘기는데, 이 부분은 서버로 가지 않고 열리자마자 주소에서 지웁니다. 여럿이 함께 쓰는 컴퓨터라면 쓰고 나서 꼭 지우세요.</p></details>
   <details><summary>외국어 문구는 믿고 써도 되나요?</summary>
     <p>새해에 널리 쓰는 정해진 인사말을 골라 담았어요. 한글 발음은 비슷하게 옮긴 것이라 실제 소리와 조금 다릅니다. 계약이나 공식 문서에 넣는다면 그 언어를 아는 분께 한 번 보여 주세요.</p></details>
 </section>
@@ -499,15 +504,16 @@ textarea.mt{display:block;width:100%;font-family:inherit;color:var(--fg);backgro
 <footer>신년 인사말 만들기 · 무료 · 회원가입 없음 · 적은 내용은 서버로 보내지 않습니다<br>예시 문장을 이어 붙여 만든 글이에요. 보내기 전에 한 번 읽어 보세요.</footer>
 </div>
 
-<!-- 앱 안(네이버·카카오톡 등) 안내 창 -->
+<!-- 다른 브라우저로 옮길 때의 안내 창 · 옮겨 온 뒤의 공유 창(j12_move.js 가 채운다) -->
 <div class="iamodal" id="iaModal" role="dialog" aria-modal="true" aria-labelledby="iaTitle">
   <div class="iasheet">
-    <div class="iaic">📱</div>
-    <h2 id="iaTitle">앱 안에서는 그림 저장이 안 될 수 있습니다</h2>
+    <div class="iaic" id="iaIc"></div>
+    <h2 id="iaTitle"></h2>
+    <img class="iapic hide" id="iaPic" alt="보낼 카드 그림">
     <p class="iap" id="iaDesc"></p>
     <ol class="iasteps" id="iaSteps"></ol>
-    <button class="iabtn" id="iaGo2" type="button">크롬에서 열기</button>
-    <p class="iafine"><button type="button" id="iaStay">그냥 볼게요</button></p>
+    <button class="iabtn" id="iaGo2" type="button"></button>
+    <p class="iafine"><button type="button" id="iaStay"></button> <button type="button" id="iaBack" class="hide">이 브라우저에서 쓰던 명단으로 되돌리기</button></p>
   </div>
 </div>
 <!-- 광고 자리 ④ 하단 오버형 · 320×50 — 아래쪽 안내 글을 읽는 구간에서만 올라오고, 인사말을 만들고 고르는 중에는 내려가 있습니다. -->
@@ -651,7 +657,7 @@ function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padSta
             par 부모님 · inl 시부모님·처부모님 · rel 친척 어른 · fr 친구 · love 연인·배우자 · grp 모임 · ch 교회·성당 · care 힘든 일을 겪은 분
    말투     f 정중(합니다) · y 다정(해요) · b 반말 · j 유쾌(친구·연인은 반말, 나머지는 해요) — jb = 유쾌한 반말
    글 속 {P} 올 한 해/지난 한 해 · {N} 새해/올해 · {Y} 가는 해 · {NY} 오는 해 · {gz} 정미년 · {col} 붉은 · {ani} 양
-   문장 끝 #h 건강 · #w 일 · #m 만남 · #p 평안·행복 — 「꼭 넣고 싶은 말」에서 고르면 그 꼬리표를 먼저 쓴다
+   문장 끝 #h 건강 · #w 일 · #m 만남 · #p 평안·행복 — 「꼭 넣고 싶은 말」에서 고르면 그 꼬리표를 먼저 쓴다(나머지 말은 j02b_want.js)
    ※ 어른께 「만수무강하세요」「오래오래 사세요」는 넣지 않는다(국립국어원 언어 예절 글: 가급적 삼가는 것이 좋다)
    ※ 「행복한 한 해 되세요」 대신 「한 해 보내세요」로 쓴다
    ════════════════════════════════════════════════════════════ */
@@ -688,7 +694,6 @@ const WHEN = [
 ];
 const STYLE = { f: { l: '정중하게', d: '~습니다' }, y: { l: '다정하게', d: '~해요' }, b: { l: '편하게', d: '반말' }, j: { l: '유쾌하게', d: '가벼운 농담' } };
 const LEN = [{ k: 1, l: '한 줄', d: '20~40자' }, { k: 2, l: '짧게', d: '두세 문장' }, { k: 3, l: '보통', d: '네다섯 문장' }, { k: 4, l: '길게', d: '편지처럼' }];
-const WANT = [{ k: 'z', l: '올해의 띠' }, { k: 'h', l: '건강' }, { k: 'w', l: '하는 일' }, { k: 'm', l: '곧 만나요' }];
 const KIND = [
   { k: 'norm', l: '새해 인사를 받았어요', e: '💌' }, { k: 'gift', l: '선물도 같이 왔어요', e: '🎁' },
   { k: 'long', l: '오랜만에 연락이 왔어요', e: '📮' }, { k: 'slow', l: '답장이 늦었어요', e: '🐢' }
@@ -941,6 +946,173 @@ const HELLO8 = [
 ];
 
 /* ════════════════════════════════════════════════════════════
+   꼭 넣고 싶은 말 — 고르면 그 뜻의 문장을 반드시 넣는다
+   g 묶음(0 바라는 마음 · 1 일과 공부 · 2 안부와 약속) · only 이 사람들에게만 · no 이 사람들에게는 안 보임
+   힘든 일을 겪은 분(care)께는 q:1 만 보인다. 글에는 이 순서대로 들어간다(sorry 는 앞머리에)
+   W(이름, 말투, 문장…) — 이름을 「이름|받는사람 받는사람」으로 적으면 그 사람들 전용 문장
+   ════════════════════════════════════════════════════════════ */
+const WANT = [
+  { k: 'z', l: '올해의 띠', g: 0 }, { k: 'h', l: '건강', g: 0, q: 1 }, { k: 'p', l: '평안·행복', g: 0, q: 1 }, { k: 'fam', l: '화목한 가정', g: 0, no: 'care love' },
+  { k: 'wish', l: '소원 성취', g: 0, no: 'care' }, { k: 'gold', l: '넉넉한 살림', g: 0, no: 'care tch' }, { k: 'luck', l: '행운', g: 0, no: 'care' }, { k: 'smile', l: '웃을 일', g: 0, no: 'care' },
+  { k: 'rest', l: '쉬어 가기', g: 0, q: 1 }, { k: 'cheer', l: '응원', g: 0, q: 1 },
+  { k: 'w', l: '하는 일', g: 1, no: 'care' }, { k: 'big', l: '사업 번창', g: 1, only: 'biz cust rel fr grp ch' }, { k: 'prom', l: '승진·인정', g: 1, only: 'boss col jr fr' }, { k: 'pass', l: '시험 합격', g: 1, only: 'cust col jr fr love ch' },
+  { k: 'job', l: '취업·이직', g: 1, only: 'jr fr love ch' }, { k: 'learn', l: '공부·배움', g: 1, only: 'cust col jr fr love ch staff' }, { k: 'dare', l: '새로운 도전', g: 1, no: 'care par inl rel tch' }, { k: 'start', l: '새 출발', g: 1, no: 'care' },
+  { k: 'cold', l: '감기 조심', g: 2, q: 1 }, { k: 'safe', l: '안전·무탈', g: 2, no: 'care' }, { k: 'baby', l: '아이 이야기', g: 2, only: 'biz cust boss col jr fr' }, { k: 'date', l: '좋은 인연', g: 2, only: 'fr' },
+  { k: 'm', l: '곧 만나요', g: 2, q: 1 }, { k: 'meal', l: '밥 한번 같이', g: 2, only: 'biz boss col jr tch par inl rel fr love grp' }, { k: 'trip', l: '함께 여행', g: 2, only: 'par fr love grp' },
+  { k: 'long', l: '앞으로도 오래', g: 2, no: 'care staff par inl' }, { k: 'sorry', l: '연락 못 해 미안', g: 2, no: 'care staff grp cust' }, { k: 'please', l: '잘 부탁해요', g: 2, no: 'care par inl rel' }
+];
+const WANT_G = ['바라는 마음', '일과 공부', '안부와 약속'];
+const has = (list, k) => (' ' + list + ' ').indexOf(' ' + k + ' ') >= 0;
+const wantsOf = who => WANT.filter(x => whoOf(who).quiet ? x.q : x.only ? has(x.only, who) : !x.no || !has(x.no, who));
+/* 고른 것 가운데 이 사람에게 쓸 수 있는 것만, 글에 들어갈 순서로 */
+const wantFor = (who, picked) => wantsOf(who).map(x => x.k).filter(k => picked.indexOf(k) >= 0);
+
+const WBANK = {};
+function W(key, style, ...texts) { const [k, who] = key.split('|'); (who || 'all').split(' ').forEach(w => { WBANK[k + '|' + w + '|' + style] = texts; }); }
+function wantLines(k, who, style) {
+  const own = s => (WBANK[k + '|' + who + '|' + s] || WBANK[k + '|all|' + s] || []).map(t => ({ t, g: k }));
+  if (style !== 'j') return own(style).map(x => ({ x, fun: 0 }));
+  return own(casual(who) ? 'jb' : 'j').map(x => ({ x, fun: 1 })).concat(own(casual(who) ? 'b' : 'y').map(x => ({ x, fun: 0 })));
+}
+
+/* ── 바라는 마음 ── */
+W('fam', 'f', '가정에 웃음이 끊이지 않기를 바랍니다.', '온 가족이 화목하게 지내시기를 기원합니다.', '가족 모두 두루 평온하셨으면 좋겠습니다.');
+W('fam', 'y', '온 가족이 화목한 한 해 보내세요.', '집안에 웃음소리가 자주 들리기를 바라요.', '가족분들께도 안부 전해 주세요.');
+W('fam', 'b', '가족들이랑도 화목하게 보내.', '집안에 웃을 일이 많았으면 좋겠다.', '가족들한테도 안부 전해 줘.');
+W('fam', 'j', '거실 리모컨 다툼도 웃으며 끝나는 한 해 보내세요.');
+W('fam', 'jb', '집에서 리모컨 안 뺏기는 한 해 보내라.');
+W('fam|par inl', 'f', '{N}에도 우리 가족 모두 화목하게 지내면 좋겠습니다.', '온 식구가 둘러앉아 밥 먹는 날이 많으면 좋겠습니다.');
+W('fam|par inl', 'y', '{N}에도 우리 가족 모두 화목하게 지내요.', '온 식구가 둘러앉아 밥 먹는 날이 많으면 좋겠어요.');
+W('fam|par', 'j', '리모컨은 {N}에도 양보할 테니 다 같이 모여 웃어요.');
+W('wish', 'f', '마음에 품으신 소원 모두 이루시길 바랍니다.', '바라시던 일이 꼭 이루어지기를 기원합니다.', '계획하신 일을 하나하나 이루셨으면 좋겠습니다.');
+W('wish', 'y', '마음에 품은 소원 꼭 이루세요.', '바라던 일이 꼭 이루어지면 좋겠어요.', '계획하신 일 하나하나 이루시길 바랄게요.');
+W('wish', 'b', '마음에 품은 소원 꼭 이루길 바랄게.', '바라던 일이 꼭 이루어질 거야.', '계획한 거 하나씩 다 이루자.');
+W('wish', 'j', '작심삼일도 열 번이면 한 달이에요. 소원 꼭 이루세요.');
+W('wish', 'jb', '작심삼일도 열 번이면 한 달이다. 소원 꼭 이뤄라.');
+W('gold', 'f', '살림이 한결 넉넉해지시길 바랍니다.', '재물도 넉넉히 따르는 한 해 보내시길 기원합니다.', '들이신 정성만큼 곳간도 가득 찼으면 좋겠습니다.');
+W('gold', 'y', '지갑도 마음도 넉넉한 한 해 보내세요.', '{N}에는 재물운도 활짝 트이면 좋겠어요.', '살림이 한결 넉넉해지시길 바랄게요.');
+W('gold', 'b', '{N}에는 돈 걱정 없이 지내길 바랄게.', '지갑도 마음도 넉넉한 한 해 보내.', '{N}에는 재물운도 활짝 트일 거야.');
+W('gold', 'j', '통장 앞자리가 시원하게 바뀌는 한 해 보내세요.', '월급이 통장을 스치지 않고 푹 머물기를 바라요.');
+W('gold|par inl rel', 'j', '통장 앞자리가 시원하게 바뀌는 한 해 보내세요.');
+W('gold', 'jb', '통장 앞자리 바뀌면 밥은 네가 사라.', '월급이 통장에 조금 더 오래 머물길 바란다.');
+W('gold|love', 'jb', '통장 앞자리 바뀌면 고기는 네가 사라.', '우리 저금통, {N}에는 배 터지게 채워 보자.');
+W('luck', 'f', '뜻밖의 행운이 자주 찾아오기를 바랍니다.', '걸음마다 행운이 따르기를 기원합니다.');
+W('luck', 'y', '뜻밖의 행운이 자주 찾아오면 좋겠어요.', '가는 곳마다 행운이 따라다니길 바랄게요.');
+W('luck', 'b', '뜻밖의 행운이 자주 찾아오면 좋겠다.', '가는 곳마다 행운이 따라다니길 바랄게.');
+W('luck', 'j', '신호등은 초록불, 엘리베이터는 1층에 와 있는 한 해 보내세요.');
+W('luck', 'jb', '신호등은 초록불, 엘리베이터는 늘 1층에 와 있길 바란다.');
+W('smile', 'f', '하루에 한 번은 크게 웃으시길 바랍니다.', '웃으실 일이 자주 생기기를 기원합니다.');
+W('smile', 'y', '하루에 한 번은 크게 웃는 한 해 보내세요.', '웃을 일이 자주 생기면 좋겠어요.');
+W('smile', 'b', '하루에 한 번은 크게 웃고 살자.', '웃을 일이 자주 생기면 좋겠다.');
+W('smile', 'j', '웃다가 배에 힘이 생기는 한 해 보내세요.');
+W('smile', 'jb', '웃다가 배 근육 생기는 한 해 보내자.');
+W('rest', 'f', '쉬어 가는 날도 넉넉한 한 해 보내시길 바랍니다.', '바쁘신 가운데 마음의 여유도 누리셨으면 좋겠습니다.');
+W('rest', 'y', '{N}에는 푹 쉬는 날도 많았으면 좋겠어요.', '가끔은 아무것도 안 하는 날도 챙기세요.');
+W('rest', 'b', '{N}에는 푹 쉬는 날도 꼭 챙겨.', '너무 달리지 말고 쉬엄쉬엄 가자.');
+W('rest', 'j', '달력에 빨간 날이 유난히 많아 보이는 한 해 보내세요.');
+W('rest', 'jb', '주말이 유난히 길게 느껴지는 한 해 보내라.');
+W('rest|care', 'f', '천천히 지내셔도 괜찮습니다. 충분히 쉬셨으면 좋겠습니다.');
+W('rest|care', 'y', '천천히 지내셔도 괜찮아요. 푹 쉬시면 좋겠어요.');
+W('rest|care', 'b', '천천히 지내도 괜찮아. 푹 쉬었으면 좋겠다.');
+W('cheer', 'f', '늘 마음 깊이 응원하겠습니다.', '어떤 길을 가시든 힘껏 응원하겠습니다.');
+W('cheer', 'y', '늘 마음으로 응원할게요.', '무엇을 하시든 제가 응원하고 있다는 걸 기억해 주세요.');
+W('cheer', 'b', '뭘 하든 나는 네 편이다.', '언제나 응원할게.');
+W('cheer', 'j', '응원봉은 제가 들고 있을게요. 마음껏 달리세요.');
+W('cheer', 'jb', '응원봉은 내가 들 테니 너는 마음껏 달려라.');
+W('cheer|care', 'f', '혼자라고 느끼지 않으시도록 늘 마음 보태겠습니다.');
+W('cheer|care', 'y', '혼자가 아니라는 것만 기억해 주세요.');
+W('cheer|care', 'b', '혼자가 아니라는 것만 기억해 줘.');
+
+/* ── 일과 공부 ── */
+W('big', 'f', '사업이 날로 번창하시기를 기원합니다.', '뜻하신 대로 사업이 크게 뻗어 나가기를 바랍니다.');
+W('big', 'y', '사업이 날로 번창하시길 바랄게요.', '가게도 사업도 손님으로 북적이면 좋겠어요.');
+W('big', 'b', '{N}에는 사업 대박 나길 바랄게.', '가게에 손님이 줄을 섰으면 좋겠다.');
+W('big', 'j', '주문이 밀려 즐거운 비명을 지르는 한 해 보내세요.');
+W('big', 'jb', '돈 세다가 잠드는 한 해 보내라.');
+W('prom', 'f', '애쓰신 만큼 인정받으시는 한 해 보내시길 바랍니다.', '{N}에는 승진 소식도 들려오기를 기원합니다.');
+W('prom', 'y', '애쓴 만큼 인정받는 한 해 보내세요.', '{N}에는 승진 소식도 들려주세요.');
+W('prom', 'b', '애쓴 만큼 꼭 인정받길 바랄게.', '{N}에는 승진 소식 들려줘.');
+W('prom', 'j', '명함을 새로 파실 일이 생기면 좋겠어요.');
+W('prom', 'jb', '승진해서 명함 새로 파면 첫 장은 나 줘라.');
+W('pass', 'f', '준비하시는 시험에 꼭 합격하시기를 기원합니다.', '그동안 쌓은 노력이 합격으로 이어지기를 바랍니다.');
+W('pass', 'y', '준비하는 시험, 꼭 합격하길 바랄게요.', '그동안의 노력이 합격으로 이어질 거예요.');
+W('pass', 'b', '준비하는 시험 꼭 합격하자!', '그동안 노력한 거 합격으로 돌아올 거야.');
+W('pass', 'j', '아는 문제만 쏙쏙 나오길 바라요. 합격 소식 기다릴게요.');
+W('pass', 'jb', '아는 문제만 쏙쏙 나와라. 합격하면 한턱 쏴라.');
+W('job', 'f', '취업 준비에 좋은 결실이 있기를 바랍니다.', '딱 맞는 자리에서 실력을 마음껏 펼치셨으면 좋겠습니다.');
+W('job', 'y', '바라는 회사에서 좋은 소식이 오면 좋겠어요.', '딱 맞는 자리를 만나길 바랄게요.');
+W('job', 'b', '원하는 회사에서 꼭 연락 올 거야.', '딱 맞는 자리 찾을 거라고 믿어.');
+W('job', 'j', '면접관이 먼저 반하는 한 해 보내세요.');
+W('job', 'jb', '면접관이 먼저 붙잡을 거다. 걱정 마라.');
+W('learn', 'f', '배우시는 일마다 즐거움이 함께하기를 바랍니다.', '배우신 것이 큰 힘으로 쌓이기를 기원합니다.');
+W('learn', 'y', '배우는 만큼 쑥쑥 느는 한 해 보내세요.', '배우는 재미가 쏠쏠한 한 해면 좋겠어요.');
+W('learn', 'b', '공부한 만큼 쑥쑥 느는 한 해 보내.', '배우는 재미가 쏠쏠한 한 해면 좋겠다.');
+W('learn', 'j', '책을 펴도 졸리지 않는 한 해 보내세요.');
+W('learn', 'jb', '책만 펴면 졸린 병, {N}에는 낫길 바란다.');
+W('dare', 'f', '새로운 도전마다 좋은 결실 맺으시기를 기원합니다.', '{N}에 도전하시는 일들을 힘껏 응원하겠습니다.');
+W('dare', 'y', '새로운 도전마다 잘 풀리길 바랄게요.', '{N}에는 미뤄 둔 일도 하나 시작해 봐요.');
+W('dare', 'b', '새로운 도전마다 잘 풀리길 바랄게.', '{N}에는 미뤄 둔 일도 하나 시작해 보자.');
+W('dare', 'j', '도전은 크게, 실패는 간식처럼 가볍게 넘기세요.');
+W('dare', 'jb', '도전은 크게, 실패는 간식처럼 가볍게 넘겨라.');
+W('start', 'f', '새로 시작하시는 일이 순조롭게 자리 잡기를 바랍니다.', '새로운 출발에 좋은 일만 이어지기를 기원합니다.');
+W('start', 'y', '새로 시작하는 일이 순조롭게 풀리면 좋겠어요.', '새로운 출발을 온 마음으로 응원해요.');
+W('start', 'b', '새로 시작하는 일 술술 풀리길 바랄게.', '새 출발, 온 마음으로 응원한다.');
+W('start', 'j', '새 출발에는 새 신발이죠. 꽃길만 골라 걸으세요.');
+W('start', 'jb', '새 출발이니까 꽃길만 골라서 걸어라.');
+
+/* ── 안부와 약속 ── */
+W('cold', 'f', '추운 날씨에 감기 조심하시길 바랍니다.', '날이 찹니다. 따뜻하게 지내셨으면 좋겠습니다.');
+W('cold', 'y', '추운 날씨에 감기 조심하세요.', '날이 추워요. 옷 따뜻하게 입고 다니세요.');
+W('cold', 'b', '날 추우니까 감기 조심해.', '밖이 춥다. 옷 따뜻하게 입고 다녀.');
+W('cold', 'j', '붕어빵은 식기 전에, 목도리는 잊기 전에 챙기세요.');
+W('cold', 'jb', '멋 부리다 감기 걸리지 말고 따뜻하게 입어라.');
+W('safe', 'f', '오가시는 길 모두 무탈하시길 바랍니다.', '어디에 계시든 늘 안전하시기를 기원합니다.');
+W('safe', 'y', '오가는 길 늘 안전하면 좋겠어요.', '어디에 계시든 무탈하게 지내세요.');
+W('safe', 'b', '오가는 길 늘 살펴 다녀.', '어디서든 무탈하게 지내자.');
+W('safe', 'j', '운전은 천천히, 행복은 빨리빨리 오기를 바라요.');
+W('safe', 'jb', '운전은 천천히, 행복은 빨리빨리 와라.');
+W('baby', 'f', '아이들도 밝고 씩씩하게 자라기를 바랍니다.', '아이와 함께 웃는 날이 많으셨으면 좋겠습니다.');
+W('baby', 'y', '아이도 밝고 씩씩하게 자라면 좋겠어요.', '아이와 함께 웃는 날이 많기를 바랄게요.');
+W('baby', 'b', '아이도 밝고 씩씩하게 자라면 좋겠다.', '아이랑 웃는 날이 많기를 바랄게.');
+W('baby', 'j', '아이는 일찍 자고 어른은 야식 먹는 한 해 보내세요.');
+W('baby', 'jb', '애는 일찍 자고 너는 야식 먹는 한 해 보내라.');
+W('date', 'y', '{N}에는 좋은 인연도 만나면 좋겠어요.', '곁에 좋은 사람이 늘어나는 한 해 보내요.');
+W('date', 'b', '{N}에는 좋은 인연도 만나자.', '네 옆에 좋은 사람이 생기면 좋겠다.');
+W('date', 'jb', '{N} 크리스마스에는 나 말고 다른 약속 잡아라.');
+W('meal', 'f', '조만간 식사 한번 함께하면 좋겠습니다.', '따뜻한 밥 한 끼 대접할 기회가 있기를 바랍니다.');
+W('meal', 'y', '조만간 따뜻한 밥 한 끼 같이 먹어요.', '맛있는 밥은 제가 살게요. 꼭 시간 내 주세요.');
+W('meal', 'b', '조만간 밥 한번 먹자. 내가 살게.', '따뜻한 국밥 한 그릇 같이하자.');
+W('meal', 'j', '밥 한번 먹자는 말, 이번에는 날짜까지 잡아요.');
+W('meal', 'jb', '밥 한번 먹자는 말, 이번에는 날짜까지 잡자.');
+W('trip', 'f', '{N}에는 가까운 곳이라도 함께 여행하면 좋겠습니다.', '좋은 계절에 다 같이 나들이 가기를 기대합니다.');
+W('trip', 'y', '{N}에는 가까운 데라도 같이 여행 가요.', '사진첩을 여행 사진으로 꽉 채워 봐요.');
+W('trip', 'b', '{N}에는 가까운 데라도 같이 여행 가자.', '사진첩을 여행 사진으로 꽉 채우자.');
+W('trip', 'j', '여행 계획만 세우지 말고 {N}에는 진짜 떠나 봐요.');
+W('trip', 'jb', '여행 계획만 세우지 말고 {N}에는 진짜 가자.');
+W('long', 'f', '앞으로도 오래 좋은 인연 이어 가고 싶습니다.', '해가 거듭될수록 더 깊은 인연으로 이어지기를 바랍니다.');
+W('long', 'y', '앞으로도 오래 좋은 인연으로 지내요.', '해가 갈수록 더 가까워지면 좋겠어요.');
+W('long', 'b', '앞으로도 오래 보자.', '해가 갈수록 더 친하게 지내자.');
+W('long', 'j', '해가 바뀌어도 우리 인연은 자동 연장이에요.');
+W('long', 'jb', '흰머리 나도 우리끼리는 계속 철없이 놀자.');
+W('long|love', 'y', '앞으로도 오래 내 곁에 있어 줘요.', '해가 갈수록 더 좋아져요.');
+W('long|love', 'b', '앞으로도 오래 내 옆에 있어 줘.', '해가 갈수록 네가 더 좋아.');
+W('sorry', 'f', '그동안 자주 연락드리지 못해 죄송합니다.', '바쁘다는 핑계로 안부도 자주 여쭙지 못했습니다.');
+W('sorry', 'y', '그동안 자주 연락드리지 못해 죄송해요.', '마음과 달리 안부를 자주 못 전했어요.');
+W('sorry', 'b', '그동안 연락 자주 못 해서 미안해.', '바쁘다는 핑계로 연락이 뜸했네.');
+W('sorry', 'j', '제 안부 인사가 배송 지연됐네요. 늦어서 죄송해요.');
+W('sorry', 'jb', '연락 뜸했던 건 이 인사로 퉁치자.');
+W('sorry|col jr', 'f', '그동안 자주 연락하지 못해 미안합니다.');
+W('sorry|col jr fr love', 'y', '그동안 자주 연락하지 못해 미안해요.', '마음과 달리 안부를 자주 못 전했어요.');
+W('please', 'f', '{N}에도 변함없이 잘 부탁드립니다.', '{N}에도 지금처럼 함께해 주시기를 부탁드립니다.');
+W('please', 'y', '{N}에도 잘 부탁드려요.', '{N}에도 지금처럼 함께해 주세요.');
+W('please', 'b', '{N}에도 잘 부탁해.', '{N}에도 지금처럼 함께하자.');
+W('please', 'j', '{N}에도 구독 해지 없이 함께해 주세요.');
+W('please', 'jb', '{N}에도 반품은 안 된다. 잘 부탁한다.');
+W('please|boss tch', 'f', '{N}에도 많은 가르침 부탁드립니다.', '{N}에도 변함없이 잘 부탁드립니다.');
+W('please|jr', 'y', '{N}에도 잘 부탁해요.', '{N}에도 지금처럼 함께해요.');
+W('please|jr', 'b', '{N}에도 잘 부탁한다.', '{N}에도 지금처럼 함께하자.');
+
+/* ════════════════════════════════════════════════════════════
    글 만들기 — 여는 말 · 고마움 · 바람 · 새해 복 인사를 때와 사람과 말투에 맞게 이어 붙인다
    씨앗 난수로 여러 벌을 만들어 보고, 같은 낱말이 되풀이되지 않는 벌을 고른다
    ════════════════════════════════════════════════════════════ */
@@ -1020,24 +1192,26 @@ function myThanks(t, style, who) {
 
 /* 되풀이 점수 — 낮을수록 좋다 */
 const STEMS = [['새해', 1.2], ['올해', 1.4], ['한 해', 1.6], ['지난 한 해', 2], ['올 한 해', 2], ['감사합니다', 1.4], ['건강', 4], ['감사', 1.6], ['고마', 1.6], ['고맙', 1.6], ['가득', 3], ['덕분', 2.4], ['웃', 2.4], ['바랍니다', 1.6], ['바라요', 2], ['바랄게', 2], ['길 바', 1.6],
-  ['인사', 1.4], ['평안', 3], ['편안', 2.4], ['든든', 3], ['함께', 1.2], ['늘 ', 1.2], ['자주', 2], ['마음', 1.6], ['조심', 4], ['찾아', 2.4], ['많이 ', 1], ['잊지', 3], ['망설', 4], ['말을 ', 2], ['일 ', .4], ['선물', 1.4]];
+  ['인사', 1.4], ['평안', 3], ['편안', 2.4], ['든든', 3], ['함께', 1.2], ['늘 ', 1.2], ['자주', 2], ['마음', 1.6], ['조심', 4], ['찾아', 2.4], ['많이 ', 1], ['잊지', 3], ['망설', 4], ['말을 ', 2], ['일 ', .4], ['선물', 1.4],
+  ['연락', 2.4], ['죄송', 4], ['미안', 4], ['부탁', 5], ['응원', 4], ['감기', 5], ['추운', 4], ['날이 ', 3], ['행운', 4], ['이루', 2.4], ['가정', 3], ['가족', 3], ['조만간', 3], ['밥 ', 2.4], ['기원합니다', 1.8], ['좋겠', 1.6], ['보내세요', 1.8], ['보내라', 1.8], ['인연', 2.4], ['결실', 3], ['바빠', 3], ['바쁘', 3], ['무탈', 3], ['넉넉', 3], ['자주 ', 1], ['지금처럼', 4], ['앞으로도', 3], ['미루', 3]];
 function repScore(t) {
   let s = 0;
   STEMS.forEach(([w, v]) => { const n = t.split(w).length - 1; if (n > 1) s += v * (n - 1) * n / 2; });
   return s;
 }
 
+const WBASE = ['h', 'w', 'm', 'p'];   /* 이 넷은 사람마다 따로 쓴 바람 문장(j02_data.js)에서 고른다 */
 /* o: { who, when, style, len, want[], name, from, thx, emo, re, skip } → { sc, text, parts, flat } */
 function compose(o, seed, avoid) {
   const y = yearCtx(o.when, o.now), W = whoOf(o.who), quiet = !!W.quiet, R = mulberry(seed);
   const pick = a => a[Math.floor(R() * a.length)];
-  const want = quiet ? o.want.filter(k => k === 'h' || k === 'm') : o.want;
+  const want = wantFor(o.who, o.want);
   const openP = lines(o.re ? 're_' + o.re : 'open_' + o.when, o.who, o.style), thxP = lines('thx', o.who, o.style), wishP = lines('wish', o.who, o.style);
   const blessP = lines('bless', o.who, o.style), oneP = lines('one', o.who, o.style).concat(['f', 'y', 'b'].indexOf(o.style) >= 0 && !quiet && bank('one', o.who, o.style).length ? bank('one', 'all', o.style).map(x => ({ x, fun: 0 })) : []);
   const zs = o.style === 'j' ? (casual(o.who) ? 'jb' : 'j') : o.style;
   const zP = ZLINE[zs].concat(y.ani === '양' && ZSHEEP[zs] ? ZSHEEP[zs] : []);
   const mine = myThanks(o.thx || '', o.style, o.who);
-  const zod = want.indexOf('z') >= 0 && !quiet, tags = want.filter(k => k !== 'z');
+  const zod = want.indexOf('z') >= 0, late = want.indexOf('sorry') >= 0, tags = want.filter(k => k !== 'z' && k !== 'sorry');
   let best = null;
   for (let n = 0; n < 40; n++) {
     let head = [], body = [], parts = [], fun = 0;
@@ -1046,14 +1220,14 @@ function compose(o, seed, avoid) {
     const wishes = [], pool = wishP.slice();
     const need = o.len === 1 ? 0 : o.len === 4 ? 2 : 1;
     const takeWish = g => {
-      const c = pool.filter(p => (!g || p.x.g === g) && !wishes.some(q => q.x.g === p.x.g));
+      const c = g && WBASE.indexOf(g) < 0 ? wantLines(g, o.who, o.style) : pool.filter(p => (!g || p.x.g === g) && !wishes.some(q => q.x.g === p.x.g));
       if (!c.length) return;
-      const p = pick(c); wishes.push(p); pool.splice(pool.indexOf(p), 1);
+      const p = pick(c), at = pool.indexOf(p); wishes.push(p); if (at >= 0) pool.splice(at, 1);
     };
     tags.forEach(takeWish);
     while (wishes.length < need && pool.length) { const b = wishes.length; takeWish(''); if (wishes.length === b) break; }
     const bless = pick(blessP), z = zod ? fill(pick(zP), y) : '';
-    if (o.len === 1 && !tags.length && !mine) {
+    if (o.len === 1 && !tags.length && !mine && !late) {
       if (o.re) body = [use(pick(openP)), z || use(bless)];
       else if (z) body = [z, use(bless)];
       else if (o.skip && wishP.length && R() < .7) body = [use(pick(wishP)), use(bless)];   /* 여러 명: 한 줄짜리도 바람 + 복 인사로 가짓수를 늘린다 */
@@ -1064,9 +1238,10 @@ function compose(o, seed, avoid) {
     } else {
       if (o.len >= 2) head.push(use(pick(openP)));
       else if (o.re) head.push(use(pick(openP)));
+      if (late) head.push(use(pick(wantLines('sorry', o.who, o.style))));
       if (o.len >= 3) head.push(use(pick(thxP)));
       if (mine) head.push(mine);
-      if (o.len === 4 && !o.re) { const p = pick(thxP.filter(p => parts.indexOf(p.x.t) < 0)); if (p) head.splice(1, 0, use(p)); }
+      if (o.len === 4 && !o.re) { const p = pick(thxP.filter(p => parts.indexOf(p.x.t) < 0)); if (p) head.splice(late ? 2 : 1, 0, use(p)); }
       if (z) body.push(z);
       wishes.forEach(p => body.push(use(p)));
       body.push(use(bless));
@@ -1136,20 +1311,41 @@ function parseList(txt, dft) {
 
 /* ════════════════════════════════════════════════════════════
    그림 카드 — 고른 인사말을 세로(1080×1350)·정사각(1080×1080) 그림으로
-   배경 여섯 가지를 파일 없이 캔버스로 그린다. 그림 안에는 주소를 넣지 않는다
-   각 배경은 { fg 글, sub 작은 글, acc 제목, sh 글 그림자 } 를 돌려준다. 글이 들어갈 세로 자리는 drawCard 의 spot
+   배경 서른 가지를 파일 없이 캔버스로 그린다(여섯은 여기, 스물넷은 j04b_paint.js). 그림 안에는 주소를 넣지 않는다
+   각 배경은 { fg 글, sub 작은 글, acc 제목, sh 글 그림자 } 를 돌려준다. 글이 들어갈 세로 자리는 ROOM(위·아래 여백 픽셀)
    ════════════════════════════════════════════════════════════ */
 const FAM = '"NY Serif","NY Hanja","Noto Serif KR","AppleMyungjo","Batang","Hiragino Mincho ProN","Songti SC","SimSun",serif';
 const EMOF = '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
 const CARDS = [
-  { k: 'dawn', l: '해돋이' }, { k: 'sheep', l: '붉은 해와 양' }, { k: 'seal', l: '단정한 금테' },
-  { k: 'ink', l: '먹빛 산' }, { k: 'night', l: '불꽃놀이' }, { k: 'plum', l: '매화' }
+  { k: 'dawn', l: '해돋이' }, { k: 'sheep', l: '해와 양' }, { k: 'seal', l: '단정한 금테' },
+  { k: 'ink', l: '먹빛 산' }, { k: 'night', l: '불꽃놀이' }, { k: 'plum', l: '매화' },
+  { k: 'pouch', l: '복주머니' }, { k: 'tteok', l: '떡국' }, { k: 'crane', l: '학과 해' }, { k: 'pine', l: '소나무와 해' }, { k: 'magpie', l: '까치와 감' }, { k: 'kite', l: '방패연' },
+  { k: 'lantern', l: '청사초롱' }, { k: 'hanok', l: '한옥과 눈' }, { k: 'dancheong', l: '단청' }, { k: 'jogakbo', l: '조각보' }, { k: 'wave', l: '파도와 해' }, { k: 'gold', l: '검정과 금박' },
+  { k: 'camellia', l: '동백꽃' }, { k: 'bamboo', l: '대나무' }, { k: 'snow', l: '눈 온 마을' }, { k: 'sprout', l: '새싹' }, { k: 'clover', l: '네잎클로버' }, { k: 'balloon', l: '열기구' },
+  { k: 'confetti', l: '축하 색종이' }, { k: 'city', l: '도시의 아침' }, { k: 'letter', l: '손편지' }, { k: 'tea', l: '따뜻한 차' }, { k: 'moon', l: '달빛 호수' }, { k: 'circle', l: '붓으로 그린 해' }
 ];
+const cardLabel = x => x.k === 'sheep' ? '해와 ' + yearCtx(ST.when).ani : x.l;
+/* 추천 카드 — 받는 사람에게 어울리는 순서. 맨 앞이 저절로 골라지는 카드 */
+const REC = {
+  biz: 'seal city gold crane pine dancheong', cust: 'seal pouch balloon dawn snow gold', boss: 'dawn pine crane seal wave ink', col: 'dawn balloon clover kite tteok confetti', jr: 'dawn sprout clover kite balloon confetti',
+  staff: 'ink city dawn seal wave gold', tch: 'ink letter pine bamboo crane plum', par: 'plum pouch tteok camellia hanok jogakbo', inl: 'plum crane jogakbo pouch hanok pine', rel: 'sheep pouch tteok magpie hanok plum',
+  fr: 'night confetti tteok kite sheep balloon', love: 'night moon camellia snow balloon tea', grp: 'sheep night pouch kite wave confetti', ch: 'dawn sprout snow tea pine moon', care: 'ink tea moon bamboo letter circle'
+};
+/* 고른 「넣고 싶은 말」과 설날에 어울리는 카드를 둘째 자리부터 끼운다 */
+const REC_WANT = { z: 'sheep', gold: 'pouch', big: 'gold', prom: 'city', pass: 'clover', job: 'sprout', learn: 'sprout', dare: 'balloon', start: 'sprout', luck: 'clover', trip: 'balloon', cold: 'snow', meal: 'tteok', rest: 'tea', long: 'pine', sorry: 'letter', fam: 'jogakbo', smile: 'confetti' };
+function recCards() {
+  const who = cardWho(), base = (REC[who] || REC.boss).split(' '), a = [base[0]], add = k => { if (k && a.indexOf(k) < 0 && a.length < 6) a.push(k); };
+  if (!whoOf(who).quiet && ST.tab !== 'world') {
+    if (ST.tab !== 'many') wantFor(who, ST.want).slice().sort((p, q) => ST.want.indexOf(q) - ST.want.indexOf(p)).map(k => REC_WANT[k]).filter(Boolean).slice(0, 2).forEach(add);
+    if (ST.when === 'seol') ['tteok', 'pouch'].forEach(add);
+  }
+  base.forEach(add); return a;
+}
 const TITLES = [
   { k: 'bok', l: '새해 복 많이 받으세요' }, { k: 'kun', l: '근하신년' }, { k: 'han', l: '謹賀新年' }, { k: 'en', l: 'Happy New Year' }, { k: 'no', l: '제목 없이' }
 ];
 const SIZES = [{ k: 'p', l: '세로', d: '1080×1350' }, { k: 's', l: '정사각', d: '1080×1080' }];
-const autoCard = who => ({ biz: 'seal', cust: 'seal', boss: 'dawn', col: 'dawn', jr: 'dawn', staff: 'ink', tch: 'ink', par: 'plum', inl: 'plum', rel: 'sheep', fr: 'night', love: 'night', grp: 'sheep', ch: 'dawn', care: 'ink' })[who] || 'dawn';
+const autoCard = who => (REC[who] || REC.boss).split(' ')[0];
 const autoTitle = who => ST.tab === 'world' ? (ST.lang === 'en' ? 'en' : 'han') : who === 'care' ? 'no' : who === 'biz' || who === 'staff' || who === 'cust' ? 'kun' : 'bok';
 
 /* 지금 그리는 글의 받는 사람 — 명단에서는 고른 줄의 관계, 외국어에서는 사이 */
@@ -1271,6 +1467,7 @@ const PAINT = {
     return { fg: '#fff6e6', sub: '#ffd58a', acc: '#ffe3a6' };
   }
 };
+const ROOM = {};   /* 새 배경의 위·아래 여백. 처음 여섯은 drawCard 의 spot 에 있다 */
 const ZEMO = ['🐭', '🐮', '🐯', '🐰', '🐲', '🐍', '🐴', '🐑', '🐵', '🐔', '🐶', '🐷'];
 function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 function fibre(c, W, H, R, n) {
@@ -1308,14 +1505,14 @@ function drawSheep(c, x, y, s, dir) {
 }
 
 /* ── 카드 한 장 ── cv 에 그리고 그 캔버스를 돌려준다. scale 은 미리보기 배율 */
-function drawCard(cv, text, scale) {
+function drawCard(cv, text, scale, mini) {
   const world = ST.tab === 'world'; if (world) text = text.replace(/([。！])(?=.)/g, '$1\n');
-  const k = scale || 1, W = 1080, y = yearCtx(ST.when), th = ST.card.theme === 'auto' ? autoCard(cardWho()) : ST.card.theme, tk = ST.card.title === 'auto' ? autoTitle(cardWho()) : ST.card.title;
+  const k = scale || 1, W = 1080, y = yearCtx(ST.when), th = mini ? mini.th : ST.card.theme === 'auto' ? autoCard(cardWho()) : ST.card.theme, tk = mini ? mini.tk : ST.card.title === 'auto' ? autoTitle(cardWho()) : ST.card.title;
   const T0 = tk === 'no' ? '' : TITLES.find(t => t.k === tk).l;
   const m = document.createElement('canvas').getContext('2d'), maxW = W - 220;
-  let H = ST.card.size === 's' ? 1080 : 1350;
+  let H = ST.card.size === 's' && !mini ? 1080 : 1350;
   /* 글이 자리보다 길면 먼저 글씨를 줄이고, 그래도 넘치면 그림을 아래로 늘린다 */
-  const spot = () => ({ dawn: [.075, .755 - 196 / H], sheep: [.075, .845 - 258 / H], seal: [.115, 1 - 286 / H], ink: [.08, .7 - 92 / H], night: [.115, .75 - 214 / H], plum: [.08, 1 - 452 / H] })[th];
+  const spot = () => ROOM[th] ? [ROOM[th][0] * qz(H) / H, 1 - ROOM[th][1] * qz(H) / H] : ({ dawn: [.075, .755 - 196 / H], sheep: [.075, .845 - 258 / H], seal: [.115, 1 - 286 / H], ink: [.08, .7 - 92 / H], night: [.115, .75 - 214 / H], plum: [.08, 1 - 452 / H] })[th];
   const small = ST.card.size === 's' ? 27 : 30;
   let fs, ls, lh, ts = 0, gap;
   const need = () => (T0 ? 46 + ts * 1.25 + 46 : 70) + ls.reduce((a, l) => a + (l ? lh : lh * .45), 0);
@@ -1345,6 +1542,225 @@ function drawCard(cv, text, scale) {
 }
 
 /* ════════════════════════════════════════════════════════════
+   카드 배경 24가지 더 — 모두 캔버스로 직접 그린다(그림 파일 없음)
+   그림은 카드 아래(등은 위)에 붙여 글이 길어 카드가 늘어나도 찌그러지지 않는다. q 는 정사각일 때 그림을 줄이는 배율
+   ════════════════════════════════════════════════════════════ */
+const qz = H => H < 1200 ? .84 : 1;
+const disc = (c, x, y, r, f) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+const oval = (c, x, y, a, b, t, f) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, a, b, t, 0, 7); c.fill(); };
+const put = (c, x, y, s, t, fn) => { c.save(); c.translate(x, y); c.rotate(t); if (typeof s === 'number') c.scale(s, s); else c.scale(s[0], s[1]); fn(); c.restore(); };
+const bg = (c, W, H, st) => { c.fillStyle = lin(c, 0, 0, 0, H, st); c.fillRect(0, 0, W, H); };
+function shape(c, f, d) { c.fillStyle = f; c.fill(new Path2D(d)); }
+function line(c, col, w, d) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(d)); }
+/* 눈 — 글이 놓이는 가운데는 옅게 */
+function flakes(c, W, H, R, n, col) { for (let i = 0; i < n; i++) { const x = R() * W, y = R() * H, mid = Math.abs(x - W / 2) < W * .4 && y < H * .72; c.globalAlpha = (mid ? .28 : .75) * (.5 + R() * .5); disc(c, x, y, 2 + R() * (mid ? 3 : 6), col); } c.globalAlpha = 1; }
+function cloud(c, x, y, s, f) { put(c, x, y, s, 0, () => shape(c, f, 'M-96 20a30 30 0 0 1 6-59a46 46 0 0 1 84-20a38 38 0 0 1 64 16a32 32 0 0 1 38 63z')); }
+/* 소나무 가지 끝의 솔잎 뭉치 */
+function needles(c, x, y, r, R, dark) {
+  for (let k = 0; k < 3; k++) { c.strokeStyle = [dark, '#3f7a58', '#6a9c6c'][k]; c.lineWidth = 3.4 - k * .6; c.lineCap = 'round'; const n = 26 - k * 6; for (let i = 0; i <= n; i++) { const a = Math.PI + Math.PI * i / n + (R() - .5) * .1, l = r * (.82 + R() * .2 - k * .1); c.beginPath(); c.moveTo(x + (R() - .5) * 6, y); c.quadraticCurveTo(x + Math.cos(a) * l * .5, y + Math.sin(a) * l * .56, x + Math.cos(a) * l, y + Math.sin(a) * l * .74); c.stroke(); } }
+  oval(c, x, y, r * .16, r * .09, 0, '#7a4f2e');
+}
+/* 나는 학 */
+function craneBird(c, x, y, s, dir, t) {
+  put(c, x, y, [s * dir, s], t, () => {
+    line(c, '#2a2c33', 5, 'M-44 8L-150 40M-40 12L-146 50');
+    shape(c, '#e9e7e2', 'M6-8C-6-60-60-128-128-150C-104-92-78-40-34 4Z'); shape(c, '#23262d', 'M-128-150C-118-132-108-108-98-88L-84-96L-88-66L-70-74L-70-46L-52-54L-34 4L-60-22C-92-60-114-104-128-150Z');
+    line(c, '#fff', 15, 'M34-4C66-6 72-40 116-46'); line(c, '#23262d', 11, 'M70-26C82-38 92-43 110-46'); disc(c, 118, -47, 11, '#fff'); oval(c, 116, -55, 8, 4.5, .1, '#d2382b'); line(c, '#8a7d52', 5, 'M129-46L162-40'); disc(c, 121, -48, 2.4, '#23262d');
+    shape(c, '#fff', 'M-58 6C-30-24 26-28 48-6C36 18-22 28-58 6Z'); shape(c, '#23262d', 'M-46-4L-88 6L-76 12L-90 20L-60 20L-34 14Z');
+    shape(c, '#fff', 'M22-10C30-70 6-146-34-196C-42-128-48-58-22-2Z'); shape(c, '#23262d', 'M-34-196C-38-160-42-120-40-84L-28-104L-30-62L-16-84L-22-42L-8-62L-14-18L-22-2C-46-56-46-128-34-196Z');
+  });
+}
+/* 복주머니 */
+function pouch(c, x, y, s, col, dk, ch) {
+  put(c, x, y, s, 0, () => {
+    oval(c, 0, 96, 104, 12, 0, 'rgba(90,50,20,.16)');
+    shape(c, col, 'M-34-62C-66-40-108 10-104 54C-100 92-56 98 0 98C56 98 100 92 104 54C108 10 66-40 34-62Z'); shape(c, dk, 'M-104 54C-100 92-56 98 0 98C56 98 100 92 104 54C92 74 50 80 0 80C-50 80-92 74-104 54Z');
+    shape(c, col, 'M-34-62C-56-84-66-104-60-116C-44-108-34-122-20-112C-10-124 10-124 20-112C34-122 44-108 60-116C66-104 56-84 34-62Z'); line(c, dk, 4, 'M-18-64C-26-82-30-94-32-104M0-64V-112M18-64C26-82 30-94 32-104');
+    line(c, '#f3c64c', 9, 'M-40-62C-16-54 16-54 40-62'); line(c, '#f3c64c', 6, 'M0-56C-34-34-40-70 0-56C40-70 34-34 0-56M-4-54C-14-34-30-26-34-6M4-54C14-34 30-26 34-6'); disc(c, -34, 2, 8, '#f3c64c'); disc(c, 34, 2, 8, '#f3c64c');
+    disc(c, 0, 38, 36, 'rgba(255,248,226,.96)'); c.fillStyle = dk; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '46px ' + FAM; c.fillText(ch, 0, 41); c.textBaseline = 'alphabetic';
+  });
+}
+/* 방패연 */
+function kite(c, x, y, s, t, a, b) {
+  put(c, x, y, s, t, () => {
+    c.fillStyle = '#fffdf5'; c.fillRect(-60, -80, 120, 160); c.save(); c.beginPath(); c.rect(-60, -80, 120, 160); c.clip(); disc(c, 0, -80, 44, a); c.fillStyle = b; c.fillRect(-60, 40, 40, 40); c.fillStyle = a; c.fillRect(-20, 40, 40, 40); c.fillStyle = '#efb73a'; c.fillRect(20, 40, 40, 40); c.restore();
+    c.save(); c.globalCompositeOperation = 'source-over'; disc(c, 0, 0, 25, '#d5ebf6'); c.restore(); line(c, '#b98b4e', 3.2, 'M-60-80L60 80M60-80L-60 80M-60 0H60M0-80V80'); c.strokeStyle = '#b98b4e'; c.lineWidth = 3; c.strokeRect(-60, -80, 120, 160); c.beginPath(); c.arc(0, 0, 25, 0, 7); c.stroke();
+    line(c, a, 7, 'M-50 84C-62 112-36 128-50 160'); line(c, b, 7, 'M50 84C62 112 36 128 50 160');
+  });
+}
+/* 청사초롱 */
+function lantern(c, x, y, s) {
+  c.strokeStyle = '#8b6a3a'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, y - 84 * s); c.stroke();
+  c.fillStyle = rad(c, x, y, 0, 210 * s, [[0, 'rgba(255,206,120,.5)'], [1, 'rgba(255,190,100,0)']]); c.fillRect(x - 210 * s, y - 210 * s, 420 * s, 420 * s);
+  put(c, x, y, s, 0, () => {
+    shape(c, '#e2b153', 'M-26-86H26V-70H-26ZM-26 70H26V84H-26Z');
+    c.fillStyle = rad(c, 0, 0, 4, 100, [[0, '#ff9b6a'], [.5, '#e2483a'], [1, '#b3221f']]); c.fill(new Path2D('M-54-70H54C62-46 64-22 64 0H-64C-64-22-62-46-54-70Z')); c.fillStyle = rad(c, 0, 0, 4, 100, [[0, '#a9d3f0'], [.5, '#3c78b4'], [1, '#234f86']]); c.fill(new Path2D('M-64 0H64C64 22 62 46 54 70H-54C-62 46-64 22-64 0Z'));
+    line(c, 'rgba(255,226,160,.8)', 2.4, 'M-22-70C-28-40-28 40-22 70M22-70C28-40 28 40 22 70M-64 0H64'); line(c, '#d8382f', 5, 'M0 84V104'); line(c, '#e2483a', 4, 'M-8 104V140M0 104V146M8 104V140'); disc(c, 0, 104, 8, '#f1c55d');
+  });
+}
+/* 클로버 — n 잎 */
+function cloverLeaf(c, x, y, r, n, t, a, b) {
+  line(c, b, r * .11, 'M' + x + ' ' + y + 'q' + r * .3 + ' ' + r * .9 + ' ' + r * .05 + ' ' + r * 1.9);
+  for (let i = 0; i < n; i++) put(c, x, y, r / 100, t + i * Math.PI * 2 / n, () => { shape(c, a, 'M0 0C-30-24-66-46-62-80C-58-108-18-112 0-84C18-112 58-108 62-80C66-46 30-24 0 0Z'); line(c, b, 4, 'M0-6V-62'); line(c, 'rgba(255,255,255,.4)', 6, 'M-40-74C-38-86-28-90-18-84M22-84C34-90 42-84 42-72'); });
+}
+/* 동백 */
+function camel(c, x, y, r) {
+  put(c, x, y, r / 100, 0, () => { for (let i = 0; i < 6; i++) put(c, 0, 0, 1, i * 1.047, () => { c.fillStyle = lin(c, 0, -100, 0, 0, [[0, '#e2434a'], [1, '#a5121f']]); c.beginPath(); c.ellipse(0, -52, 46, 52, 0, 0, 7); c.fill(); line(c, 'rgba(120,8,20,.35)', 3, 'M0-20V-84'); }); disc(c, 0, 0, 30, '#fff0c4'); for (let i = 0; i < 14; i++) { const a = i * .449; disc(c, Math.cos(a) * 24, Math.sin(a) * 24, 6.5, '#f2b01e'); disc(c, Math.cos(a) * 11, Math.sin(a) * 11, 5, '#f7c640'); } });
+}
+const leaf = (c, x, y, l, w, t, f, v) => put(c, x, y, 1, t, () => { shape(c, f, 'M0 0C' + l * .25 + ' ' + -w + ' ' + l * .75 + ' ' + -w + ' ' + l + ' 0C' + l * .75 + ' ' + w + ' ' + l * .25 + ' ' + w + ' 0 0Z'); if (v) line(c, v, 2.4, 'M' + l * .08 + ' 0H' + l * .9); });
+/* 열기구 */
+function balloon(c, x, y, s, a, b) {
+  put(c, x, y, s, 0, () => { const d = 'M0 110C-30 84-92 40-92-22C-92-78-52-112 0-112C52-112 92-78 92-22C92 40 30 84 0 110Z'; shape(c, a, d); c.save(); c.clip(new Path2D(d)); c.fillStyle = b; [[-58, 26], [0, 30], [58, 26]].forEach(([px, w]) => { c.beginPath(); c.ellipse(px * .9, -10, w * .62, 130, 0, 0, 7); c.fill(); }); c.fillStyle = 'rgba(255,255,255,.22)'; c.beginPath(); c.ellipse(-46, -50, 26, 50, .4, 0, 7); c.fill(); c.restore(); line(c, '#7b5a3a', 3, 'M-20 92L-16 138M20 92L16 138'); c.fillStyle = '#a9713d'; rr(c, -20, 136, 40, 30, 6); c.fill(); });
+}
+/* 집 한 채 — 눈 덮인 지붕 */
+function house(c, x, y, w, h, wall, lit) { c.fillStyle = wall; c.fillRect(x, y - h, w, h); shape(c, '#fff', 'M' + (x - 14) + ' ' + (y - h + 8) + 'L' + (x + w / 2) + ' ' + (y - h - w * .5) + 'L' + (x + w + 14) + ' ' + (y - h + 8) + 'Q' + (x + w * .8) + ' ' + (y - h + 24) + ' ' + (x + w / 2) + ' ' + (y - h + 8) + 'Q' + (x + w * .2) + ' ' + (y - h + 24) + ' ' + (x - 14) + ' ' + (y - h + 8) + 'Z'); c.fillStyle = lit; const u = w * .2; [[.2, .38], [.6, .38]].forEach(([a, b]) => { c.fillRect(x + w * a, y - h + h * b, u, u * 1.15); }); c.fillStyle = 'rgba(80,50,40,.55)'; c.fillRect(x + w * .42, y - h * .34, w * .16, h * .34); }
+function fir(c, x, y, s, f) { put(c, x, y, s, 0, () => { c.fillStyle = '#6b4a35'; c.fillRect(-6, -16, 12, 16); [[0, 54], [-34, 44], [-66, 32]].forEach(([d, w]) => { shape(c, f, 'M0 ' + (d - 74) + 'L' + w + ' ' + (d - 12) + 'H' + -w + 'Z'); shape(c, 'rgba(255,255,255,.9)', 'M0 ' + (d - 74) + 'L' + w * .46 + ' ' + (d - 45) + 'Q0 ' + (d - 34) + ' ' + -w * .46 + ' ' + (d - 45) + 'Z'); }); }); }
+/* 단청 띠 한 줄 — 위쪽 기준, 아래는 뒤집어 쓴다 */
+function dan(c, W) {
+  [['#1f5f52', 0, 26], ['#f4efe0', 26, 5], ['#c2382c', 31, 20], ['#f4efe0', 51, 5]].forEach(([f, y, h]) => { c.fillStyle = f; c.fillRect(0, y, W, h); }); c.fillStyle = '#2b7a69'; c.fillRect(0, 56, W, 96);
+  for (let i = 0; i < 9; i++) { const x = 60 + i * 120; [[52, '#f4efe0'], [47, '#c2382c'], [36, '#f0b63e'], [25, '#f4efe0'], [20, '#275a9c']].forEach(([r, f]) => disc(c, x, 104, r, f)); for (let k = 0; k < 8; k++) { const a = k * .785; disc(c, x + Math.cos(a) * 36, 104 + Math.sin(a) * 36, 5, '#fff6dc'); } disc(c, x, 104, 8, '#f0b63e'); if (i < 8) { put(c, x + 60, 104, 1, .785, () => { c.fillStyle = '#275a9c'; c.fillRect(-9, -9, 18, 18); }); disc(c, x + 60, 72, 6, '#f0b63e'); disc(c, x + 60, 136, 6, '#f0b63e'); } }
+  [['#f4efe0', 152, 5], ['#275a9c', 157, 14], ['#f4efe0', 171, 4]].forEach(([f, y, h]) => { c.fillStyle = f; c.fillRect(0, y, W, h); }); for (let i = 0; i < 18; i++) { const x = 30 + i * 60; c.fillStyle = i % 2 ? '#c2382c' : '#1f5f52'; c.beginPath(); c.arc(x, 175, 24, 0, Math.PI); c.fill(); c.strokeStyle = '#f0b63e'; c.lineWidth = 3; c.beginPath(); c.arc(x, 175, 15, 0, Math.PI); c.stroke(); }
+}
+Object.assign(PAINT, {
+  pine(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#fdf6e8'], [1, '#f2d9ba']]); fibre(c, W, H, R, 260); disc(c, W * .29, H - 236 * q, 176 * q, '#d8462f');
+    put(c, W, H, q, 0, () => { line(c, '#5b3a26', 34, 'M30-70C-60-120-130-120-210-190'); line(c, '#5b3a26', 22, 'M-210-190C-300-230-380-210-470-250'); line(c, '#5b3a26', 15, 'M-130-140C-170-90-260-90-330-70M-250-205C-270-270-330-300-350-330M-60-108C-70-200-110-260-120-340'); [[-120, -330, 104], [-20, -240, 96], [-350, -318, 88], [-478, -238, 100], [-228, -196, 104], [-384, -196, 80], [-340, -58, 92], [-190, -66, 92], [-40, -92, 104]].forEach(([x, y, r]) => needles(c, x, y, r, R, '#234f3c')); });
+    return { fg: '#33291f', sub: '#96552f', acc: '#a5301f' };
+  },
+  crane(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#f3f6f1'], [.6, '#dfe9e4'], [1, '#c3d8d4']]); fibre(c, W, H, R, 160); disc(c, W * .74, H - 268 * q, 128 * q, '#d64a37');
+    c.fillStyle = 'rgba(255,255,255,.9)'; [[.5, 176, 520], [.72, 140, 640], [.12, 108, 520], [.62, 66, 900], [.1, 26, 700]].forEach(([x, y, w]) => { rr(c, W * x, H - y * q, w * q, 30 * q, 15 * q); c.fill(); });
+    craneBird(c, W * .36, H - 170 * q, 1.02 * q, 1, -.08); craneBird(c, W * .72, H - 262 * q, .66 * q, 1, -.18); craneBird(c, W * .12, H - 316 * q, .5 * q, 1, -.05);
+    return { fg: '#24363a', sub: '#8a4a3a', acc: '#1c4a4c' };
+  },
+  pouch(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#fff8ea'], [1, '#ffe3bd']]); for (let i = 0; i < 40; i++) { c.globalAlpha = .4; const s = i % 4; disc(c, s === 0 ? R() * 84 : s === 1 ? W - R() * 84 : R() * W, s < 2 ? H * R() : H - (60 + R() * 330) * q, 3 + R() * 5, ['#e8a72d', '#d8483a', '#3b74b3'][i % 3]); } c.globalAlpha = 1; c.fillStyle = '#e9b877'; ridge(c, W, H - 70 * q, 30, 5, R, H); c.fill();
+    pouch(c, W * .22, H - 164 * q, 1.02 * q, '#2f66a8', '#1d467c', '壽'); pouch(c, W * .79, H - 164 * q, 1.02 * q, '#efae2f', '#b97812', '康'); pouch(c, W * .5, H - 186 * q, 1.4 * q, '#d23a2e', '#9c1f1b', '福');
+    return { fg: '#4a2a18', sub: '#a4551c', acc: '#b92b1f' };
+  },
+  magpie(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#f6fbff'], [.7, '#e3eff6'], [1, '#d3e5ee']]);
+    put(c, 0, H, q, 0, () => { line(c, '#59402f', 28, 'M-20-60C140-120 260-110 420-180'); line(c, '#59402f', 17, 'M420-180C560-230 720-200 900-290C960-318 1010-320 1060-360C1130-402 1210-400 1320-450'); line(c, '#59402f', 10, 'M300-128C360-80 430-70 500-44M560-222C590-290 640-310 660-352M760-232C820-180 900-180 960-140M130-112C120-190 160-240 160-300'); [[500, -4, 40], [430, -36, 34], [960, -98, 44], [880, -128, 36], [160, -330, 0], [1010, -290, 40], [1190, -330, 40], [664, -160, 36], [230, -66, 40], [90, -40, 36]].forEach(([x, y, r]) => { if (!r) return; c.fillStyle = rad(c, x - r * .3, y - r * .3, 2, r * 1.3, [[0, '#ffb25a'], [1, '#ea6a1c']]); c.beginPath(); c.ellipse(x, y, r * 1.06, r * .94, 0, 0, 7); c.fill(); [-.9, -2.2, -1.57, -.2, -2.94].forEach(t => leaf(c, x, y - r * .86, r * .62, r * .2, t + .1, '#5d7a3c')); });
+      /* 까치 */
+      put(c, 330, -238, 1.08, 0, () => { shape(c, '#16202e', 'M-58 26L-216 92L-206 110L-34 54Z'); shape(c, '#1d6a8c', 'M-80 38L-190 88L-184 96L-60 52Z'); shape(c, '#16202e', 'M-66 30C-50-30 0-66 48-66C70-96 118-92 124-62L158-52L122-42C120 6 60 60-10 60C-40 58-60 48-66 30Z'); shape(c, '#fff', 'M-24 58C-6 14 48-6 92 0C78 36 30 62-24 58Z'); shape(c, '#1f5f9c', 'M-62 28C-40-18 0-36 36-34C20 10-20 36-62 28Z'); shape(c, '#fff', 'M12-40C34-42 50-34 54-22C36-16 18-22 12-40Z'); disc(c, 98, -66, 5.5, '#fff'); disc(c, 99, -66, 3, '#000'); line(c, '#2b2b2b', 6, 'M14 58L8 88M40 50L38 82'); }); });
+    return { fg: '#26323f', sub: '#b05a1e', acc: '#1c3f63' };
+  },
+  kite(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#d2eaf8'], [.7, '#eef8fb'], [1, '#fff3da']]); cloud(c, W * .1, H * .13, .9, 'rgba(255,255,255,.85)'); cloud(c, W * .93, H * .3, .8, 'rgba(255,255,255,.8)'); cloud(c, W * .55, H - 330 * q, .8 * q, 'rgba(255,255,255,.9)');
+    c.strokeStyle = 'rgba(90,80,70,.55)'; c.lineWidth = 2; [[.18, 250], [.5, 214], [.82, 262]].forEach(([x, y]) => { c.beginPath(); c.moveTo(W * x, H - y * q); c.quadraticCurveTo(W * x + 60, H - 90 * q, W * .56, H - 20); c.stroke(); });
+    kite(c, W * .18, H - 250 * q, 1.12 * q, -.16, '#d8483a', '#2f66a8'); kite(c, W * .82, H - 262 * q, 1.2 * q, .14, '#2f66a8', '#d8483a'); kite(c, W * .5, H - 214 * q, .84 * q, .05, '#2f8a5f', '#7b4bb0');
+    c.fillStyle = '#a8cf86'; ridge(c, W, H - 34 * q, 46, 5, R, H); c.fill(); c.fillStyle = '#7fb468'; ridge(c, W, H - 6, 34, 4, R, H); c.fill();
+    return { fg: '#23405a', sub: '#a4502c', acc: '#1d4f80' };
+  },
+  lantern(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#141a3d'], [.6, '#2b2350'], [1, '#4a2a4e']]); for (let i = 0; i < 60; i++) { c.globalAlpha = .2 + R() * .5; disc(c, R() * W, R() * H, .8 + R() * 1.7, '#fff'); } c.globalAlpha = 1;
+    [[.13, 200, 1], [.36, 128, .8], [.64, 128, .8], [.87, 200, 1]].forEach(([x, y, s]) => lantern(c, W * x, y * q, s * q)); c.fillStyle = '#0f1430'; ridge(c, W, H - 4, 60, 6, R, H); c.fill();
+    return { fg: '#fff8ea', sub: '#ffd189', acc: '#ffe6b0', sh: 'rgba(12,12,40,.6)' };
+  },
+  hanok(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#1c2949'], [.55, '#46577f'], [1, '#a9b3cb']]); disc(c, W * .82, H * .1, 46, 'rgba(255,246,214,.95)'); c.fillStyle = 'rgba(230,236,247,.5)'; ridge(c, W, H - 210 * q, 130, 5, R, H); c.fill();
+    put(c, W / 2, H, q, 0, () => { c.fillStyle = '#3b2f33'; c.fillRect(-330, -190, 660, 130); c.fillStyle = '#e9dfcc'; c.fillRect(-312, -180, 624, 112); [-240, -80, 80, 240].forEach(x => { c.fillStyle = rad(c, x, -124, 4, 90, [[0, '#ffe9a8'], [1, '#f3b352']]); c.fillRect(x - 58, -172, 116, 100); line(c, '#6b4a35', 4, 'M' + (x - 58) + '-172H' + (x + 58) + 'V-72H' + (x - 58) + 'ZM' + x + '-172V-72M' + (x - 29) + '-172V-72M' + (x + 29) + '-172V-72M' + (x - 58) + '-138H' + (x + 58) + 'M' + (x - 58) + '-106H' + (x + 58)); }); c.fillStyle = '#5b4436'; [-330, -160, 0, 160, 316].forEach(x => c.fillRect(x - 8, -190, 18, 130));
+      shape(c, '#2b3040', 'M-470-196C-380-206-330-240-270-306H270C330-240 380-206 470-196C460-180 440-176 420-178H-420C-440-176-460-180-470-196Z'); for (let i = -9; i <= 9; i++) line(c, 'rgba(150,162,188,.45)', 5, 'M' + i * 28 + '-300L' + i * 44 + '-184'); shape(c, '#fff', 'M-290-300C-296-322-276-330-262-326H262C276-330 296-322 290-300C250-292 220-306 180-296C120-284 80-304 20-294C-40-284-90-306-140-296C-200-286-250-292-290-300Z'); shape(c, '#fff', 'M-478-200C-420-206-370-226-330-254C-320-236-350-206-392-196C-420-188-466-184-478-200ZM478-200C420-206 370-226 330-254C320-236 350-206 392-196C420-188 466-184 478-200Z');
+      c.fillStyle = '#8c8a94'; c.fillRect(-350, -62, 700, 20); shape(c, '#eef2f8', 'M-700-44C-460-72-200-40 0-48C200-56 460-72 700-44V10H-700Z'); [-420, 420].forEach(x => { c.fillStyle = '#54433b'; rr(c, x - 34, -96, 68, 60, 22); c.fill(); oval(c, x, -96, 38, 14, 0, '#fff'); }); });
+    flakes(c, W, H, R, 90, '#fff'); return { fg: '#fdfdff', sub: '#ffdf9e', acc: '#ffffff', sh: 'rgba(18,26,54,.6)' };
+  },
+  snow(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#c9def0'], [.7, '#e6f0f8'], [1, '#f8fbfe']]); c.fillStyle = '#d5e4f0'; ridge(c, W, H - 200 * q, 120, 5, R, H); c.fill(); c.fillStyle = '#f2f7fb'; ridge(c, W, H - 118 * q, 60, 4, R, H); c.fill();
+    put(c, 0, H, q, 0, () => { const k = W / q; fir(c, k * .07, -96, 1.5, '#3f7a6a'); fir(c, k * .335, -112, 1.15, '#4b8a76'); fir(c, k * .93, -92, 1.6, '#3f7a6a'); fir(c, k * .655, -112, 1.2, '#4b8a76'); house(c, k * .14, -66, 150, 110, '#d9705a', '#ffe49a'); house(c, k * .41, -60, 180, 126, '#e6b25a', '#fff0b8'); house(c, k * .72, -66, 150, 104, '#5f8fb8', '#ffe49a'); });
+    c.fillStyle = '#fff'; ridge(c, W, H - 44 * q, 34, 4, R, H); c.fill(); flakes(c, W, H, R, 120, '#fff'); return { fg: '#27405c', sub: '#9c5240', acc: '#1f4a78' };
+  },
+  tteok(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#fdf6ea'], [1, '#f6e2c6']]); fibre(c, W, H, R, 180); c.fillStyle = '#b57446'; c.fillRect(0, H - 118 * q, W, 118 * q); c.fillStyle = 'rgba(255,255,255,.14)'; c.fillRect(0, H - 118 * q, W, 8);
+    put(c, W / 2, H - 226 * q, q, 0, () => { oval(c, 0, 172, 220, 20, 0, 'rgba(70,35,15,.28)'); shape(c, '#f7f4ee', 'M-262 0C-250 110-150 168-90 170H90C150 168 250 110 262 0Z'); shape(c, 'rgba(120,140,170,.22)', 'M60 170H90C150 168 250 110 262 0H214C200 90 130 150 60 170Z'); line(c, '#3f6aa6', 7, 'M-250 52C-120 98 120 98 250 52'); oval(c, 0, 0, 264, 82, 0, '#fffdf8'); oval(c, 0, 4, 236, 68, 0, '#f3e3bb');
+      [[-150, 4, .2], [-96, -28, -.3], [-60, 30, .4], [-20, -10, 0], [40, 34, -.2], [70, -30, .3], [120, 8, -.4], [-110, 34, .1], [168, -10, .2], [10, -44, .1]].forEach(([x, y, t]) => { oval(c, x, y + 5, 38, 18, t, 'rgba(150,110,50,.25)'); oval(c, x, y, 38, 18, t, '#fff'); });
+      [[-30, -20, .5, '#f6b92f'], [2, -26, -.4, '#f6b92f'], [28, -12, .3, '#f6b92f'], [-10, 2, -.2, '#f6b92f'], [16, 8, .8, '#2f3b33'], [-34, 10, -.7, '#2f3b33'], [40, 4, -.9, '#2f3b33'], [-4, -36, .9, '#2f3b33'], [58, -14, .2, '#d8483a']].forEach(([x, y, t, f]) => put(c, x, y, 1, t, () => { c.fillStyle = f; rr(c, -28, -5, 56, 10, 4); c.fill(); })); [[-74, 4], [84, 16], [-50, -40], [110, -30], [60, 44]].forEach(([x, y]) => { c.strokeStyle = '#4f9a4a'; c.lineWidth = 6; c.beginPath(); c.ellipse(x, y, 11, 6, 0, 0, 7); c.stroke(); });
+      c.globalAlpha = .75; line(c, '#fff', 12, 'M-90-96C-120-130-60-150-90-186M0-104C-30-142 30-164 0-204M90-96C60-130 120-150 90-186'); c.globalAlpha = 1; });
+    put(c, W * .885, H - 84 * q, q, -.22, () => { oval(c, -150, 0, 40, 25, 0, '#e4e6ea'); line(c, '#cfd3da', 12, 'M-112 0H90'); }); return { fg: '#43301f', sub: '#a4622a', acc: '#8e3a1c' };
+  },
+  sprout(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#fbfdf2'], [1, '#d9edc4']]); c.fillStyle = rad(c, W / 2, H - 300 * q, 20, 420 * q, [[0, 'rgba(255,244,176,.95)'], [1, 'rgba(255,244,176,0)']]); c.fillRect(0, H - 760 * q, W, 760 * q);
+    c.fillStyle = '#a9d18a'; ridge(c, W, H - 86 * q, 50, 5, R, H); c.fill(); put(c, W / 2, H, q, 0, () => { shape(c, '#7a5236', 'M-250 10C-190-90-80-122 0-122C80-122 190-90 250 10Z'); shape(c, '#8f6443', 'M-170-60C-110-104-50-122 0-122C50-122 110-104 170-60C90-84-90-84-170-60Z'); line(c, '#5f9f3f', 17, 'M0-112C-6-170 8-210 0-258'); leaf(c, 0, -250, 190, 74, -.72, '#79bd4c', '#5f9f3f'); leaf(c, 0, -250, 176, 68, -2.36, '#8fce5e', '#6aae46'); leaf(c, 0, -262, 80, 26, -1.5, '#a9dc74', '#7fbf52'); [[128, -324], [-116, -300]].forEach(([x, y]) => { disc(c, x, y, 9, 'rgba(255,255,255,.92)'); }); });
+    for (let i = 0; i < 26; i++) { c.globalAlpha = .55; disc(c, R() * W, H - R() * 420 * q, 3 + R() * 6, '#fffbd6'); } c.globalAlpha = 1; return { fg: '#2f4426', sub: '#5c8a34', acc: '#2f6b2a' };
+  },
+  clover(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#f7fcf5'], [1, '#d5ecd6']]); put(c, 0, H, q, 0, () => { const k = W / q; [[.06, -110, 74, 3, .2], [.2, -190, 84, 3, .7], [.33, -84, 78, 3, 0], [.67, -84, 78, 3, .5], [.81, -200, 84, 3, .1], [.95, -120, 78, 3, .8], [.15, -50, 66, 3, 1], [.86, -52, 66, 3, .3]].forEach(([x, y, r, n, t], i) => cloverLeaf(c, k * x, y, r, n, t, i % 2 ? '#6fb877' : '#5aa765', '#3f8a4c')); cloverLeaf(c, k * .5, -206, 132, 4, .785, '#3f9a50', '#2a7439'); });
+    for (let i = 0; i < 16; i++) { c.globalAlpha = .8; const x = R() * W, y = H - (R() * 380 + 20) * q; put(c, x, y, .5 + R() * .6, 0, () => shape(c, '#fff8c9', 'M0-14L4-4L14 0L4 4L0 14L-4 4L-14 0L-4-4Z')); } c.globalAlpha = 1; return { fg: '#234030', sub: '#4d8a4f', acc: '#1f6b3c' };
+  },
+  gold(c, W, H, R) {
+    bg(c, W, H, [[0, '#1b1c22'], [1, '#101116']]); const G = ['#f7e3a4', '#e2bb5c', '#b98a34', '#fff3c8'];
+    for (let i = 0; i < 300; i++) { const k = i % 4, d = Math.pow(R(), 1.7) * (k > 1 ? 330 : 240), a = R() * 1.57, x0 = Math.cos(a) * d, y0 = Math.sin(a) * d, x = k % 2 ? W - x0 : x0, y = k > 1 ? H - y0 * .95 : y0 * .62, s = 3 + R() * 15 * (1 - d / 420); c.globalAlpha = .55 + R() * .45; c.fillStyle = G[i % 5 % 4]; c.beginPath(); for (let j = 0; j < 5; j++) { const t = j * 1.257 + R() * .8, r = s * (.5 + R() * .6); c.lineTo(x + Math.cos(t) * r, y + Math.sin(t) * r); } c.fill(); } c.globalAlpha = 1;
+    const g = lin(c, 0, 0, W, H, [[0, '#b98a34'], [.5, '#f7e3a4'], [1, '#b98a34']]); c.strokeStyle = g; c.lineWidth = 3; c.strokeRect(44, 44, W - 88, H - 88); c.lineWidth = 1.2; c.strokeRect(56, 56, W - 112, H - 112);
+    c.fillStyle = g; c.beginPath(); c.arc(W / 2, H - 56, 92, Math.PI, 0); c.fill(); c.strokeStyle = g; c.lineWidth = 5; for (let i = 0; i < 11; i++) { const a = Math.PI + Math.PI * (i + .5) / 11; c.beginPath(); c.moveTo(W / 2 + Math.cos(a) * 108, H - 56 + Math.sin(a) * 108); c.lineTo(W / 2 + Math.cos(a) * (i % 2 ? 132 : 150), H - 56 + Math.sin(a) * (i % 2 ? 132 : 150)); c.stroke(); }
+    return { fg: '#f6eedb', sub: '#d9b765', acc: '#f3d68c' };
+  },
+  camellia(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#f8f6f3'], [1, '#dbe3e8']]); fibre(c, W, H, R, 120);
+    put(c, 0, H, q, 0, () => { const k = W / q; line(c, '#5a4436', 24, 'M-20-40C160-60 260-150 430-160'); line(c, '#5a4436', 16, 'M430-160C600-170 720-90 ' + (k + 20) + '-150'); line(c, '#5a4436', 10, 'M250-126C250-210 300-250 310-310M760-130C780-210 850-240 860-300'); [[150, -80, -1.9], [210, -120, .4], [330, -150, .7], [330, -160, -1], [430, -170, -2.2], [560, -160, .5], [640, -140, -1.1], [760, -130, .6], [840, -130, -.7], [940, -140, .5], [300, -250, -2.5], [310, -290, -.6], [850, -270, -.5], [830, -230, -2.6], [980, -146, -1], [80, -56, .3], [500, -168, -.9]].forEach(([x, y, t], i) => leaf(c, x, y, 118, 34, t, i % 2 ? '#2d6b4c' : '#3b7f5a', '#7fb08f')); camel(c, 232, -196, 96); camel(c, 540, -170, 116); camel(c, 836, -214, 92); camel(c, 396, -72, 62); camel(c, 706, -66, 66); [[540, -268, 70], [232, -276, 54], [836, -292, 52]].forEach(([x, y, w]) => shape(c, 'rgba(255,255,255,.95)', 'M' + (x - w) + ' ' + (y + 16) + 'C' + (x - w * .7) + ' ' + (y - 22) + ' ' + (x + w * .7) + ' ' + (y - 24) + ' ' + (x + w) + ' ' + (y + 16) + 'C' + (x + w * .4) + ' ' + (y + 4) + ' ' + (x - w * .4) + ' ' + (y + 8) + ' ' + (x - w) + ' ' + (y + 16) + 'Z')); });
+    flakes(c, W, H, R, 60, '#fff'); return { fg: '#30323a', sub: '#a02a34', acc: '#8f1522' };
+  },
+  wave(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#fdf8ec'], [1, '#f7e6c8']]); fibre(c, W, H, R, 180); disc(c, W * .5, H - 260 * q, 168 * q, '#d8432e'); const r = 90 * q, P = ['#1d4470', '#fdf8ec', '#2b679e', '#fdf8ec', '#79b0d3'];
+    for (let j = 0; j < 7; j++) { const y = H - 200 * q + j * r * .5; for (let i = -1; i * r * 2 < W + r * 2; i++) { const x = i * r * 2 + (j % 2 ? r : 0); [1, .84, .72, .52, .4].forEach((k, n) => disc(c, x, y + r * .5, r * k, P[n])); disc(c, x, y + r * .5, r * .2, '#fdf8ec'); } }
+    return { fg: '#22324a', sub: '#a2472f', acc: '#1d4470' };
+  },
+  bamboo(c, W, H, R) {
+    bg(c, W, H, [[0, '#fafcf4'], [1, '#e3eed9']]); fibre(c, W, H, R, 120);
+    [[22, 34, '#7fae6a'], [70, 24, '#a6c892'], [W - 24, 36, '#7fae6a'], [W - 74, 22, '#a6c892']].forEach(([x, w, f]) => { for (let y = H + 40, i = 0; y > -40; i++) { const h = 150 + (i * 37 + x) % 60; c.fillStyle = lin(c, x - w / 2, 0, x + w / 2, 0, [[0, f], [.35, '#d3e5c0'], [1, f]]); rr(c, x - w / 2, y - h + 5, w, h - 9, 6); c.fill(); c.fillStyle = '#5a8a4a'; c.fillRect(x - w / 2 - 2, y - h - 1, w + 4, 6); y -= h; } });
+    [[96, H - 60, -1], [150, H - 26, -1], [W - 96, H - 70, 1], [W - 160, H - 24, 1], [40, 70, -1], [W - 40, 60, 1]].forEach(([x, y, d], n) => { for (let i = 0; i < 6; i++) { const t = (d < 0 ? -.2 : Math.PI + .2) + (d < 0 ? 1 : -1) * (n > 3 ? .1 + i * .24 : -1.2 + i * .3); leaf(c, x, y, 120 + (i * 31) % 50, 14, t, i % 2 ? '#4f8a48' : '#6fa65f', 'rgba(255,255,255,.35)'); } });
+    return { fg: '#28402c', sub: '#5f8248', acc: '#2b5e37' };
+  },
+  dancheong(c, W, H, R) { c.fillStyle = '#fbf6ea'; c.fillRect(0, 0, W, H); fibre(c, W, H, R, 240); dan(c, W); put(c, W, H, 1, Math.PI, () => dan(c, W)); return { fg: '#2c2a2a', sub: '#b0372a', acc: '#1f5f52' }; },
+  jogakbo(c, W, H, R) {
+    const P = ['#e7a9a0', '#f1cf8f', '#a9c9b4', '#9dbbd8', '#d9b6d3', '#f5e3c4', '#c9d79c', '#e9c3a4', '#bcd6dc', '#f3efe4'], cut = (x, y, w, h, d) => { if (d && (w > 170 || h > 170)) { const t = .34 + R() * .32; if (w * (.8 + R() * .4) > h) { cut(x, y, w * t, h, d - 1); cut(x + w * t, y, w * (1 - t), h, d - 1); } else { cut(x, y, w, h * t, d - 1); cut(x, y + h * t, w, h * (1 - t), d - 1); } return; } c.fillStyle = P[Math.floor(R() * P.length)]; c.fillRect(x, y, w + 1, h + 1); c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 6; c.strokeRect(x, y, w, h); c.setLineDash([9, 7]); c.strokeStyle = 'rgba(120,80,60,.4)'; c.lineWidth = 2; c.strokeRect(x + 9, y + 9, w - 18, h - 18); c.setLineDash([]); };
+    cut(0, 0, W, H, 8); c.shadowColor = 'rgba(90,60,40,.28)'; c.shadowBlur = 24; c.fillStyle = 'rgba(255,253,247,.97)'; rr(c, 82, 104, W - 164, H - 208, 16); c.fill(); c.shadowBlur = 0; c.shadowColor = 'transparent'; c.setLineDash([12, 9]); c.strokeStyle = '#c99a86'; c.lineWidth = 2.5; rr(c, 98, 120, W - 196, H - 240, 10); c.stroke(); c.setLineDash([]);
+    return { fg: '#3b302c', sub: '#a25f4e', acc: '#7c3b4a' };
+  },
+  tea(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#f8f4ec'], [1, '#e6dac8']]); fibre(c, W, H, R, 220); c.fillStyle = '#cdb99c'; c.fillRect(0, H - 104 * q, W, 104 * q); c.fillStyle = 'rgba(255,255,255,.3)'; c.fillRect(0, H - 104 * q, W, 5);
+    put(c, W * .5, H - 180 * q, q, 0, () => { oval(c, 0, 104, 210, 26, 0, 'rgba(90,70,45,.2)'); oval(c, 0, 92, 200, 30, 0, '#dfe5df'); oval(c, 0, 86, 176, 23, 0, '#f3f6f2'); shape(c, '#eef2ec', 'M-128-70C-126 20-80 86-44 90H44C80 86 126 20 128-70Z'); shape(c, 'rgba(110,130,115,.18)', 'M20 90H44C80 86 126 20 128-70H96C94 10 60 70 20 90Z'); c.strokeStyle = '#e6ece4'; c.lineWidth = 17; c.beginPath(); c.arc(136, -14, 40, -1.4, 1.7); c.stroke(); oval(c, 0, -70, 128, 30, 0, '#fbfdfa'); oval(c, 0, -67, 112, 23, 0, '#b98b4b'); oval(c, -24, -71, 52, 8, 0, 'rgba(255,255,255,.26)'); line(c, '#8aa58f', 4, 'M-60 10C-40-10-30 30-10 6C10-18 20 24 44 2'); c.globalAlpha = .7; line(c, '#fff', 11, 'M-40-116C-64-150-16-172-40-210M36-116C12-152 60-176 36-216'); c.globalAlpha = 1; });
+    put(c, W * .17, H - 66 * q, q, 0, () => { line(c, '#77593f', 6, 'M-70 14C-20 0 30 6 90-30'); blossom(c, 0, -2, 26, R); blossom(c, 62, -16, 20, R); disc(c, 96, -34, 8, '#f3b7bf'); }); return { fg: '#40372c', sub: '#8a6f48', acc: '#56452f' };
+  },
+  moon(c, W, H, R) {
+    const q = qz(H), y = H - 210 * q; bg(c, W, H, [[0, '#18233d'], [.7, '#33486b'], [1, '#5d7795']]); for (let i = 0; i < 50; i++) { c.globalAlpha = .15 + R() * .4; disc(c, R() * W, R() * H * .7, .8 + R() * 1.4, '#fff'); } c.globalAlpha = 1;
+    c.fillStyle = rad(c, W * .7, y - 96 * q, 30, 330 * q, [[0, 'rgba(255,244,210,.55)'], [1, 'rgba(255,244,210,0)']]); c.fillRect(0, y - 440 * q, W, 440 * q); disc(c, W * .7, y - 96 * q, 74 * q, '#fff6da'); c.fillStyle = '#2b3c5a'; ridge(c, W, y, 90 * q, 6, R, y + 2); c.fill(); c.fillStyle = lin(c, 0, y, 0, H, [[0, '#4f6a8a'], [1, '#1d2b46']]); c.fillRect(0, y, W, H - y);
+    for (let i = 0; i < 15; i++) { const t = i / 15; c.globalAlpha = .6 * (1 - t) + .06; oval(c, W * .7 + (R() - .5) * 30, y + 10 + t * 180 * q, (30 + t * 90) * q, 3 + t * 2, 0, '#fff0c6'); } c.globalAlpha = 1; put(c, 0, H, q, 0, () => { [[40, -230, 16], [84, -290, 30], [120, -210, 26], [160, -250, 44], [196, -170, 34]].forEach(([x, h, d]) => { line(c, '#101a30', 5, 'M' + x + ' 10Q' + x + ' ' + h * .6 + ' ' + (x + d) + ' ' + h); put(c, x + d, h, 1, .3, () => oval(c, 0, -22, 8, 32, 0, '#101a30')); }); });
+    return { fg: '#f4f6fb', sub: '#f0dca6', acc: '#ffffff', sh: 'rgba(14,20,40,.5)' };
+  },
+  balloon(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#bfe0f4'], [.6, '#e8f2f3'], [1, '#ffe3c2']]); cloud(c, W * .06, H * .2, .8, 'rgba(255,255,255,.75)'); cloud(c, W * .96, H * .09, .9, 'rgba(255,255,255,.75)'); cloud(c, W * .34, H - 120 * q, 1.2 * q, 'rgba(255,255,255,.9)'); cloud(c, W * .72, H - 300 * q, .8 * q, 'rgba(255,255,255,.85)');
+    balloon(c, W * .2, H - 270 * q, 1.12 * q, '#e2574c', '#ffd27a'); balloon(c, W * .79, H - 236 * q, 1.3 * q, '#3f83bd', '#fff3d6'); balloon(c, W * .51, H - 236 * q, .84 * q, '#f0a93a', '#e2574c'); c.fillStyle = '#9cc39a'; ridge(c, W, H - 24 * q, 60, 5, R, H); c.fill(); c.fillStyle = '#74a87d'; ridge(c, W, H + 6, 46, 4, R, H); c.fill();
+    return { fg: '#24425c', sub: '#a4512f', acc: '#1f5687' };
+  },
+  confetti(c, W, H, R) {
+    const q = qz(H), P = ['#ef5b4c', '#f7b733', '#3fa7d6', '#59b36a', '#9b6bd3', '#ff8fab']; c.fillStyle = '#fffaf0'; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 150; i++) { const side = i % 5, x = side === 0 ? R() * 86 : side === 1 ? W - R() * 86 : R() * W, y = side < 2 ? R() * H : side === 2 ? R() * H * .055 : H - (50 + R() * 262) * q; put(c, x, y, .7 + R() * .8, R() * 6, () => { c.fillStyle = P[i % 6]; if (i % 3 === 0) { c.beginPath(); c.arc(0, 0, 9, 0, 7); c.fill(); } else if (i % 3 === 1) c.fillRect(-12, -5, 24, 10); else line(c, P[i % 6], 6, 'M-18 0q9-14 18 0t18 0'); }); }
+    [[80, 1], [W - 80, -1]].forEach(([x, d]) => put(c, x, H - 70 * q, [q * d, q], .72, () => { shape(c, '#f7b733', 'M0 60L-64-110H64Z'); c.save(); c.clip(new Path2D('M0 60L-64-110H64Z')); c.fillStyle = '#ef5b4c'; [-104, -46, 12].forEach(y => c.fillRect(-80, y, 160, 26)); c.restore(); oval(c, 0, -110, 66, 17, 0, '#c93c30'); line(c, '#3fa7d6', 8, 'M-20-120C-60-180 20-200-30-270'); line(c, '#59b36a', 8, 'M20-120C60-170 0-210 50-262'); }));
+    return { fg: '#35313d', sub: '#d1543f', acc: '#d63f36' };
+  },
+  letter(c, W, H, R) {
+    const w = 26; c.fillStyle = '#fffdf6'; c.fillRect(0, 0, W, H); fibre(c, W, H, R, 200); c.save(); c.beginPath(); c.rect(0, 0, W, H); c.rect(w, w, W - w * 2, H - w * 2); c.clip('evenodd'); for (let i = -H; i < W + H; i += 132) { [['#cf3b30', 0], ['#2f5fa3', 66]].forEach(([f, d]) => { c.fillStyle = f; c.beginPath(); c.moveTo(i + d, 0); c.lineTo(i + d + 38, 0); c.lineTo(i + d + 38 - H, H); c.lineTo(i + d - H, H); c.fill(); }); } c.restore();
+    put(c, W - 158, 170, 1, .05, () => { c.fillStyle = '#fff'; c.shadowColor = 'rgba(60,40,20,.3)'; c.shadowBlur = 10; c.fillRect(-72, -88, 144, 176); c.shadowBlur = 0; c.shadowColor = 'transparent'; for (let i = 0; i < 9; i++) { disc(c, -72 + i * 18, -88, 5.5, '#fffdf6'); disc(c, -72 + i * 18, 88, 5.5, '#fffdf6'); } for (let i = 1; i < 10; i++) { disc(c, -72, -88 + i * 17.6, 5.5, '#fffdf6'); disc(c, 72, -88 + i * 17.6, 5.5, '#fffdf6'); } c.fillStyle = lin(c, 0, -74, 0, 74, [[0, '#f8c987'], [1, '#e98c5b']]); c.fillRect(-58, -74, 116, 148); disc(c, 0, 14, 34, '#fff3d2'); shape(c, '#7a3f45', 'M-58 74V30C-36 6-20 26-4 40C18 20 34 14 58 38V74Z'); });
+    c.globalAlpha = .55; c.strokeStyle = '#4b5a78'; c.lineWidth = 4; c.beginPath(); c.arc(W - 270, 176, 56, 0, 7); c.stroke(); c.beginPath(); c.arc(W - 270, 176, 40, 0, 7); c.stroke(); for (let i = 0; i < 4; i++) line(c, '#4b5a78', 4, 'M' + (W - 214) + ' ' + (148 + i * 18) + 'q26-14 52 0t52 0'); c.globalAlpha = 1;
+    put(c, W / 2, H - 118, 1, 0, () => { shape(c, '#b32a22', 'M-52-8C-58-40-30-58-4-54C28-62 58-38 54-4C62 28 30 56 0 52C-32 60-58 30-52-8Z'); c.strokeStyle = 'rgba(255,220,200,.7)'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 36, 0, 7); c.stroke(); shape(c, 'rgba(255,232,216,.92)', 'M0 20C-26 0-24-20-10-20C-4-20 0-15 0-10C0-15 4-20 10-20C24-20 26 0 0 20Z'); }); return { fg: '#2f2d33', sub: '#a4453a', acc: '#2c4470' };
+  },
+  city(c, W, H, R) {
+    const q = qz(H); bg(c, W, H, [[0, '#0f2547'], [.55, '#35608f'], [.82, '#e8a274'], [1, '#ffd29a']]); c.fillStyle = rad(c, W * .5, H - 190 * q, 20, 460 * q, [[0, 'rgba(255,226,170,.85)'], [1, 'rgba(255,210,150,0)']]); c.fillRect(0, H - 660 * q, W, 660 * q); disc(c, W * .5, H - 196 * q, 84 * q, '#fff0c9');
+    [[.75, '#5a6f95', 250, 11], [1, '#1b2f52', 200, 9]].forEach(([k, f, top, n], z) => { for (let i = 0; i < n; i++) { const w = W / n, x = i * w + (R() - .5) * 12, mid = Math.abs(x + w / 2 - W / 2) / (W / 2), h = (90 + (top - 90) * (.28 + mid * .72) * (.7 + R() * .5)) * q; c.globalAlpha = z ? 1 : .62; c.fillStyle = f; c.fillRect(x, H - h, w * (z ? .92 : 1.04), h); if (i % 3 === 0) c.fillRect(x + w * .4, H - h - 34 * q, 6, 36 * q); c.globalAlpha = 1; if (z) for (let yy = H - h + 20; yy < H - 20; yy += 27) for (let xx = x + 14; xx < x + w * .8; xx += 25) if (R() < .5) { c.fillStyle = R() < .8 ? '#ffdf95' : '#fff6dd'; c.fillRect(xx, yy, 11, 13); } } });
+    return { fg: '#ffffff', sub: '#ffd9a0', acc: '#ffffff', sh: 'rgba(12,28,56,.6)' };
+  },
+  circle(c, W, H, R) {
+    c.fillStyle = '#fbf9f4'; c.fillRect(0, 0, W, H); fibre(c, W, H, R, 260); const q = qz(H), x = W / 2, y = H - 210 * q, r = 118 * q; c.lineCap = 'round';
+    for (let i = 0; i < 60; i++) { const d = (R() - .5) * 38 * q, a0 = -1.1 + R() * .16, a1 = a0 + 5.4 + R() * .6; c.globalAlpha = .1 + R() * .12; c.strokeStyle = '#c8321f'; c.lineWidth = (3 + R() * 9) * q; c.beginPath(); c.arc(x + (R() - .5) * 5, y + (R() - .5) * 5, r + d, a0, a1); c.stroke(); } c.globalAlpha = 1;
+    return { fg: '#2b2a2c', sub: '#a4443a', acc: '#1e1d20' };
+  }
+});
+/* 글이 놓일 세로 자리 [위, 아래] 픽셀 여백 */
+Object.assign(ROOM, {
+  pine: [100, 430], crane: [100, 440], pouch: [100, 400], magpie: [100, 390], kite: [100, 400], lantern: [356, 100], hanok: [120, 400], snow: [100, 340], tteok: [100, 440], sprout: [100, 420], clover: [100, 390], gold: [160, 250], camellia: [100, 370], wave: [100, 440],
+  bamboo: [120, 230], dancheong: [290, 290], jogakbo: [160, 170], tea: [100, 420], moon: [100, 440], balloon: [100, 420], confetti: [120, 350], letter: [292, 240], city: [100, 350], circle: [100, 380]
+});
+
+/* ════════════════════════════════════════════════════════════
    화면 — 고르면 바로 다시 쓴다(만들기 단추를 누를 필요가 없다)
    ════════════════════════════════════════════════════════════ */
 const ST = {
@@ -1367,6 +1783,7 @@ function loadState() {
   if (o && typeof o === 'object') Object.keys(o).forEach(k => { if (k in ST && o[k] !== null && o[k] !== undefined) ST[k] = o[k]; });
   if (!WHO.some(w => w.k === ST.who)) ST.who = 'biz';
   if (['one', 'many', 'reply', 'world'].indexOf(ST.tab) < 0) ST.tab = 'one';
+  ST.want = Array.isArray(ST.want) ? ST.want.filter(k => WANT.some(x => x.k === k)) : [];
   if (!Array.isArray(ST.rows)) ST.rows = [];
   ST.rows = ST.rows.filter(r => r && typeof r.text === 'string' && WHO.some(w => w.k === r.who));
 }
@@ -1384,11 +1801,12 @@ function renderForm() {
     chips('who', WHO.filter(x => !reply || !x.quiet), ST.who); chips('when', WHEN, ST.when);
     chips('style', w.st.split(' ').map(k => ({ k, l: STYLE[k].l, d: STYLE[k].d })), styleOf(ST.who));
     chips('len', LEN.map(x => ({ k: String(x.k), l: x.l, d: x.d })), String(ST.len));
-    $('want').innerHTML = WANT.filter(x => !w.quiet || x.k === 'h' || x.k === 'm').map(x => chip(x.k, ST.want.indexOf(x.k) >= 0, '<span>' + (x.k === 'z' ? y.col + ' ' + y.ani + '의 해' : x.l) + '</span>', 'checkbox')).join('');
+    const can = wantsOf(ST.who);
+    $('want').innerHTML = WANT_G.map((t, g) => { const L = can.filter(x => x.g === g); return L.length ? '<div class="wg"><b>' + t + '</b><div class="chips chk">' + L.map(x => chip(x.k, ST.want.indexOf(x.k) >= 0, '<span>' + (x.k === 'z' ? y.col + ' ' + y.ani + '의 해' : x.l) + '</span>', 'checkbox')).join('') + '</div></div>' : ''; }).join('');
     $('name').placeholder = w.ph; if ($('name').value !== ST.name) $('name').value = ST.name;
     if ($('from').value !== ST.from) $('from').value = ST.from; if ($('thx').value !== ST.thx) $('thx').value = ST.thx;
     $('emo').checked = emoOn(); $('emo').disabled = !!w.quiet; $('emoS').textContent = w.quiet ? '' : EMOJI[ST.when][0];
-    const n = ST.want.length + (ST.thx.trim() ? 1 : 0); $('moreS').textContent = n ? n + '가지 넣는 중' : '띠 · 건강 · 고마웠던 일';
+    moreNote();
   } else if (t === 'many') {
     $('mWho').innerHTML = WHO.map(x => '<option value="' + x.k + '"' + (x.k === ST.mWho ? ' selected' : '') + '>' + x.l + '</option>').join('');
     chips('mWhen', WHEN, ST.when); chips('mLen', LEN.slice(0, 3).map(x => ({ k: String(x.k), l: x.l, d: x.d })), String(ST.mLen));
@@ -1397,6 +1815,8 @@ function renderForm() {
     chips('lang', LANGS.map(x => ({ k: x.k, l: x.l })), ST.lang); chips('rel', [{ k: 'biz', l: '업무·어른' }, { k: 'fr', l: '친구·지인' }], ST.rel);
   }
 }
+
+function moreNote() { const n = wantFor(ST.who, ST.want).length + (ST.thx.trim() ? 1 : 0); $('moreS').textContent = n ? n + '가지 넣는 중' : wantsOf(ST.who).length + '가지 가운데 골라요'; }
 
 /* ── 만든 글 ── */
 let OUT = [], SEL = 0, CARD_TEXT = '';
@@ -1476,15 +1896,42 @@ function renderWorld() {
 let drawT = 0;
 function setCard(t) { CARD_TEXT = t; $('imgCard').classList.toggle('hide', !t); clearTimeout(drawT); renderCardForm(); if (t) drawT = setTimeout(drawPreview, 30); }
 function drawPreview() { loadFont().then(() => { if (!CARD_TEXT) return; const o = JSON.parse(drawCard($('pv'), CARD_TEXT, .5).dataset.info); $('imgMeta').textContent = o.H > (ST.card.size === 's' ? 1080 : 1350) ? '글이 길어 1080×' + o.H : '고른 인사말로 그려요'; }); }
+/* 카드 고르는 칸 — 어울리는 넷을 맨 앞에, 나머지는 옆으로 넘겨 본다. 작은 그림은 화면에 가까워지면 조금씩 그린다 */
+const TH = { key: '', memo: {}, q: [], near: false, busy: 0 };
+function renderThemes(cur) {
+  const w = whoOf(cardWho()), rec = recCards(), top = rec.slice(0, 4), y = yearCtx(ST.when), key = [rec.join(), y.NY, !!w.quiet, ST.tab === 'world'].join('|');
+  if (key !== TH.key) {
+    TH.key = key; const rest = rec.slice(4).concat(CARDS.map(x => x.k).filter(k => rec.indexOf(k) < 0));
+    const btn = k => '<button type="button" class="sw" data-k="' + k + '" role="radio"><i></i><span>' + cardLabel(CARDS.find(x => x.k === k)) + '</span></button>';
+    $('recFor').textContent = w.quiet ? '(차분한 그림)' : '(' + (ST.tab === 'world' ? '외국어' : w.l) + ' 인사에 어울려요)'; $('thN').textContent = '다른 카드 ' + rest.length + '가지';
+    $('thRec').innerHTML = top.map(btn).join(''); $('thAll').innerHTML = rest.map(btn).join(''); $('thAll').scrollLeft = 0;
+    TH.q = top.concat(rest).map(k => ({ k, id: k + y.NY + (w.quiet ? 'q' : ''), tk: w.quiet ? 'no' : 'bok' })); TH.q = TH.q.filter(o => { if (TH.memo[o.id]) hang(o); return !TH.memo[o.id]; }); thumbs();
+  }
+  document.querySelectorAll('#themes .sw').forEach(b => { const on = b.dataset.k === cur; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  /* 고른 카드가 옆으로 넘기는 줄에 있으면 보이는 곳까지 민다 */
+  const s = $('thAll'), b = s.querySelector('.on'); if (b && (b.offsetLeft < s.scrollLeft || b.offsetLeft + b.offsetWidth > s.scrollLeft + s.clientWidth)) s.scrollLeft = b.offsetLeft - s.clientWidth / 2 + b.offsetWidth / 2;
+}
+function hang(o) { const i = document.querySelector('#themes [data-k="' + o.k + '"] i'); if (i) i.replaceChildren(TH.memo[o.id]); }
+function thumbs() {
+  if (!TH.near || TH.busy || !TH.q.length) return; TH.busy = 1;
+  loadFont().then(() => setTimeout(() => { TH.busy = 0; const t = performance.now(); while (TH.q.length && performance.now() - t < 14) { const o = TH.q.shift(); TH.memo[o.id] = drawCard(document.createElement('canvas'), '', .16, { th: o.k, tk: o.tk }); hang(o); } thumbs(); }, 10));
+}
+function initThemes() {
+  const go = d => () => $('thAll').scrollBy({ left: d * ($('thAll').clientWidth - 60), behavior: 'smooth' }); $('thL').addEventListener('click', go(-1)); $('thR').addEventListener('click', go(1));
+  new IntersectionObserver((a, o) => { if (a.some(x => x.isIntersecting)) { TH.near = true; o.disconnect(); thumbs(); } }, { rootMargin: '900px' }).observe($('themes'));
+}
 function renderCardForm() {
   const th = ST.card.theme === 'auto' ? autoCard(cardWho()) : ST.card.theme, tt = ST.card.title === 'auto' ? autoTitle(cardWho()) : ST.card.title;
-  $('themes').innerHTML = CARDS.map(x => '<button type="button" class="sw t-' + x.k + (x.k === th ? ' on' : '') + '" data-k="' + x.k + '" role="radio" aria-checked="' + (x.k === th) + '"><i></i><span>' + x.l + '</span></button>').join('');
+  renderThemes(th);
   chips('titles', TITLES, tt); chips('sizes', SIZES, ST.card.size);
 }
 const cardName = () => 'newyear_greeting_' + (ST.card.size === 's' ? 'square' : 'card') + '.png';
-async function saveCard() {
+async function saveCard(here) {
+  const by = here ? 'here' : HO.saveBy();
+  if (by === 'share' && await KSH.share()) return;
+  if (by !== 'here') { await HO.go(2); return; }   /* 앱이 저장을 막는다 → 작업한 내용을 들고 크롬에서 저장 */
   await loadFont(); const cv = drawCard(document.createElement('canvas'), CARD_TEXT, 1); const b = await canvasBlob(cv); download(b, cardName()); window.__lastSave = { size: b.size, w: cv.width, h: cv.height };
-  $('doneT').textContent = IA.on ? '그림을 만들었어요' : '저장했어요';
+  HO.close(); $('doneT').textContent = IA.on ? '그림을 만들었어요' : '저장했어요';
   if (IA.on) { DONE.show('새해 인사 카드 그림을 만들어 저장을 요청했어요.', ['저장 알림이 안 보이면 앱이 막은 거예요. 아래 단추로 옮겨 다시 저장하세요.']); return; }
   DONE.show('새해 인사 카드를 그림으로 저장했어요.', IA.ios ? ['저장된 그림은 <b>파일</b> 앱의 다운로드에 있어요.', '공유 단추로 사진첩에 옮기거나 대화방에 바로 보내세요.'] : ['저장된 그림은 <b>다운로드</b> 폴더에 있어요.', '대화방이나 문자에서 <b>사진 첨부</b>로 보내세요.']);
 }
@@ -1498,11 +1945,11 @@ async function sendText(t) {
 function initUI() {
   document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; ST.tab = b.dataset.tab; SEL = 0; if (ST.tab === 'reply' && whoOf(ST.who).quiet) ST.who = 'boss'; renderForm(); renderCardForm(); regen(); });
   const redo = () => { renderForm(); renderCardForm(); regen(true); };
-  onChip('kind', k => { ST.kind = k; redo(); }); onChip('who', k => { ST.who = k; if (whoOf(k).quiet) ST.want = ST.want.filter(x => x === 'h' || x === 'm'); redo(); });
+  onChip('kind', k => { ST.kind = k; redo(); }); onChip('who', k => { ST.who = k; redo(); });
   onChip('when', k => { ST.when = k; redo(); }); onChip('style', k => { ST.style[ST.who] = k; redo(); }); onChip('len', k => { ST.len = +k; redo(); });
   onChip('want', k => { const i = ST.want.indexOf(k); if (i >= 0) ST.want.splice(i, 1); else ST.want.push(k); redo(); });
   let t = 0; const typed = () => { clearTimeout(t); t = setTimeout(() => regen(true), 160); };
-  [['name', 'name'], ['from', 'from'], ['thx', 'thx']].forEach(([id, k]) => $(id).addEventListener('input', () => { ST[k] = $(id).value; if (k === 'thx') { const n = ST.want.length + (ST.thx.trim() ? 1 : 0); $('moreS').textContent = n ? n + '가지 넣는 중' : '띠 · 건강 · 고마웠던 일'; } typed(); }));
+  [['name', 'name'], ['from', 'from'], ['thx', 'thx']].forEach(([id, k]) => $(id).addEventListener('input', () => { ST[k] = $(id).value; if (k === 'thx') moreNote(); typed(); }));
   $('emo').addEventListener('change', () => { ST.emo = $('emo').checked; regen(true); });
   $('btnNew').addEventListener('click', () => { if (ST.tab === 'many') { const s = newSeed(); ST.rows.forEach((r, i) => { if (!r.done) rowText(r, s + i * 977); }); renderOut(); save(); toast('아직 안 보낸 분의 문구를 새로 썼어요.'); sameNote(); } else regen(); });
 
@@ -1540,7 +1987,7 @@ function initUI() {
 
   /* 외국어 · 카드 */
   onChip('lang', k => { ST.lang = k; SEL = 0; renderForm(); renderOut(); save(); }); onChip('rel', k => { ST.rel = k; SEL = 0; renderForm(); renderOut(); save(); });
-  onChip('themes', k => { ST.card.theme = k; cardChanged(); }); onChip('titles', k => { ST.card.title = k; cardChanged(); }); onChip('sizes', k => { ST.card.size = k; cardChanged(); });
+  initThemes(); onChip('themes', k => { ST.card.theme = k; cardChanged(); }); onChip('titles', k => { ST.card.title = k; cardChanged(); }); onChip('sizes', k => { ST.card.size = k; cardChanged(); });
   $('btnSave').addEventListener('click', async () => { const b = $('btnSave'); b.disabled = true; try { await saveCard(); } catch (x) { toast('그림을 만들지 못했어요. 다시 눌러 주세요.', 3600); (window.__errs = window.__errs || []).push(String(x)); } b.disabled = false; });
   $('doneX').addEventListener('click', () => DONE.hide());
   document.querySelectorAll('[data-copy]').forEach(d => { d.tabIndex = 0; d.setAttribute('role', 'button'); const f = () => copyText(d.textContent.trim(), '예시 인사말을 복사했어요.'); d.addEventListener('click', f); d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
@@ -1560,9 +2007,8 @@ const EXLIST = '홍길동 부장님, 상사\n이몽룡 대표님, 거래처\n성
    아무 일도 일어나지 않고 끝난다(카카오 공식 안내: a[download] 는 안드로이드만,
    iOS 는 data: 주소 방식). 서버가 없는 도구라 응답 헤더로 내려줄 수도 없다.
      ① 저장은 blob: 대신 data: 주소로 시도한다
-     ② 시작하기 전에 창을 띄워 브라우저를 옮기게 한다 — 다 쓰고 나서 옮기면
-        내용을 다시 써야 한다(내용은 그 탭에만 보관)
-     ③ 아이폰은 사파리를 강제로 열 수 없어 주소 복사 + 메뉴 안내로 간다
+     ② 브라우저를 옮길 때는 작업한 내용을 주소에 담아 함께 넘긴다(j12_move.js)
+     ③ 아이폰은 사파리를 강제로 열 수 없어 띠에서는 주소 복사로 간다
    ════════════════════════════════════════════════════════════ */
 const UA = navigator.userAgent || '';
 const IA = {
@@ -1576,19 +2022,17 @@ IA.on = IA.naver || IA.kakao || IA.line ||
   /Instagram|FBAN|FBAV|FB_IAB|DaumApps|everytimeApp|band\/|KAKAOSTORY/i.test(UA) ||
   (IA.android && /;\s*wv\)/i.test(UA));   /* 안드로이드 WebView 표시 */
 
-/* 다른 브라우저로 넘기기. 앱마다 길이 달라 순서대로 고른다 */
-function externalUrl() {
-  const url = location.href;
+/* 다른 브라우저로 넘기기. 앱마다 길이 달라 순서대로 고른다. 주소 뒤에 #w=…(작업한 내용)가 붙어 있을 수 있다 */
+function externalUrl(url) {
+  url = url || location.href;
   if (IA.kakao) return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
-  if (IA.line) return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'openExternalBrowser=1';
+  if (IA.line) { const p = url.split('#'), q = p[0].indexOf('openExternalBrowser=1') >= 0 ? '' : (p[0].indexOf('?') >= 0 ? '&' : '?') + 'openExternalBrowser=1'; return p[0] + q + (p[1] ? '#' + p[1] : ''); }
   /* 안드로이드는 크롬을 직접 연다. 크롬이 없으면 fallback 주소로 되돌아온다 */
   if (IA.android) return 'intent://' + url.replace(/^https?:\/\//i, '') +
     '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
   return '';          /* 아이폰은 사파리를 강제로 열 수 없다 */
 }
-function copyAddr(guide) {
-  const url = location.href;
-  const done = () => toast(guide ? '주소를 복사했습니다. 사파리를 열고 붙여 넣거나, 오른쪽 아래 메뉴에서 「다른 브라우저로 열기」를 누르세요.' : '주소를 복사했습니다.', 5200);
+function copyAddr(url, done) {
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, () => fallbackCopy(url, done)); return; }
   } catch (e) { /* 아래로 */ }
@@ -1616,9 +2060,7 @@ function downloadInApp(blob, name) {
   fr.onerror = () => toast('앱 안에서는 저장이 막혀 있습니다. ' + how(), 5200);
   fr.readAsDataURL(blob);
 }
-/* 앱 안에서 열렸으면 작성을 막고 창을 띄운다.
-   띠만 띄워 두면 다 채운 뒤에야 저장이 안 되는 걸 알게 되는데,
-   입력은 그 탭에만 있어서 브라우저를 옮기는 순간 처음부터 다시 써야 한다 */
+/* 앱 안에서 열렸으면 위에 띠를 둔다. 만들기와 복사는 앱 안에서도 되므로 막지 않는다 */
 function initInApp() {
   if (!IA.on) return;
   const app = IA.naver ? '네이버 앱' : IA.kakao ? '카카오톡' : IA.line ? '라인' : '앱';
@@ -1631,24 +2073,12 @@ function initInApp() {
   $('iaMsg').textContent = app + ' 안에서는 카드 그림 저장이 안 될 수 있어요.';
   $('doneInapp').classList.remove('hide');
 
-  $('iaDesc').innerHTML = '<b>' + app + '</b> 안에서 열렸습니다. 인사말 만들기와 복사는 그대로 되지만, ' +
-    '<b>카드 그림 저장이 되지 않을 수 있고</b> 적어 둔 명단도 이 앱 안에만 남습니다.';
-  const steps = copyOnly
-    ? ['아래 <b>주소 복사</b>를 누르세요.',
-       '오른쪽 아래 <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르거나, <b>사파리</b> 주소창에 붙여 넣으세요.']
-    : chromeIntent
-      ? ['아래 <b>크롬에서 열기</b>를 누르세요.',
-         '크롬이 없으면 오른쪽 위 <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르세요.']
-      : ['아래 <b>다른 브라우저로 열기</b>를 누르세요.',
-         '열리지 않으면 ' + (IA.ios ? '화면의' : '오른쪽 위') + ' <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르세요.'];
-  $('iaSteps').innerHTML = steps.map(s => '<li>' + s + '</li>').join('');
   const label = copyOnly ? '주소 복사' : chromeIntent ? '크롬에서 열기' : '다른 브라우저로 열기';
   $('iaGo').textContent = label;
-  $('iaGo2').textContent = label;
   $('doneGo').textContent = label;
   $('iaSub').textContent = copyOnly
-    ? '사파리에 붙여 넣거나, 오른쪽 아래 메뉴에서 「다른 브라우저로 열기」를 누르세요.'
-    : '인사말 만들기와 복사는 그대로 돼요. 그림을 저장하려면 브라우저를 옮겨 주세요.';
+    ? '주소를 복사해 사파리나 크롬에 붙여 넣으면 작업한 내용이 그대로 이어져요.'
+    : '작업한 내용은 옮겨 가도 그대로 이어져요.';
 
   /* 윗머리 띠를 ✕ 로 닫았으면 새로 고쳐도 띠는 다시 띄우지 않는다 */
   let hidden = false;
@@ -1663,24 +2093,18 @@ function lockInApp(on) {
   if (on) w.setAttribute('inert', ''); else w.removeAttribute('inert');
   if (!on) $('iaModal').blur();
 }
-/* 아이폰에서 주소를 복사했으면 창 안에서 바로 알려 준다 — 토스트는 창 위에 잠깐 떴다 사라진다 */
-function iaCopied() {
-  $('iaDesc').innerHTML = '주소를 <b>복사했습니다.</b> 이제 <b>사파리</b>를 열고 주소창에 붙여 넣으세요.';
-  $('iaSteps').innerHTML = '<li>홈 화면에서 <b>사파리</b>를 엽니다.</li>' +
-    '<li>주소창을 길게 눌러 <b>붙여넣기</b> 하세요.</li>' +
-    '<li>또는 이 화면 오른쪽 아래 <b>메뉴</b> → 「다른 브라우저로 열기」.</li>';
-}
 
 /* ════════════════════════════════════════════════════════════
    카카오톡 공유 — 저장하는 카드 그림 그 자체를 대화방으로 보낸다. 링크를 보내는 단추가 아니다
    · 휴대폰 : 공유 창에 그림 파일을 넘긴다 → 카카오톡을 고르면 사진으로 간다
    · PC     : 그림을 클립보드에 복사한다 → 대화방에 붙여 넣는다
-   · 둘 다 안 되면 그림을 저장해 주고 사진으로 보내라고 알린다
+   · 휴대폰인데 그림 공유가 없는 브라우저(앱 안 화면 등) : 작업한 내용을 들고 크롬을 연다(j12_move.js)
+   · 다 안 되면 그림을 저장해 주고 사진으로 보내라고 알린다
    · 카카오 키·로그인·서버가 필요 없고, 그림은 이 기기 밖 어디에도 올리지 않는다
    · 공유 창은 「누른 직후」에만 열린다 → 그림을 미리 만들어 둔다(단추가 보일 때, 손이 닿을 때)
    ════════════════════════════════════════════════════════════ */
 const KSH = {
-  sig: '', blob: null, job: null, name: 'newyear_greeting_card.png',
+  sig: '', blob: null, job: null, no: 0, name: 'newyear_greeting_card.png',
   now: () => JSON.stringify([CARD_TEXT, ST.card, cardWho(), ST.tab, ST.lang, ST.when]),
   prep() {
     const k = this.now();
@@ -1695,35 +2119,170 @@ const KSH = {
   canSend() {
     try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [this.file(new Blob(['a']))] })); } catch (e) { return false; }
   },
+  /* 공유 창 열기 — 끝났으면(보냄·닫음·한 번 더 누르라고 알림) true, 이 브라우저에서 안 되면 false */
+  async share() {
+    const b = this.blob && this.sig === this.now() ? this.blob : await this.prep();
+    try { await navigator.share({ files: [this.file(b)] }); this.no = 0; HO.close(); return true; }
+    catch (e) {
+      if (e && e.name === 'AbortError') return true;                                  /* 사용자가 닫음 */
+      if (e && e.name === 'NotAllowedError' && !this.no++) { toast('그림이 준비됐어요. 한 번 더 눌러 주세요.', 3600); return true; }
+      return false;
+    }
+  },
   async click() {
     if (this.touch()) {
       if (this.canSend()) {
-        const b = this.blob && this.sig === this.now() ? this.blob : await this.prep();
-        try { await navigator.share({ files: [this.file(b)] }); return; }
-        catch (e) {
-          if (e && e.name === 'AbortError') return;                                  /* 사용자가 닫음 */
-          if (e && e.name === 'NotAllowedError') { toast('그림이 준비됐어요. 한 번 더 눌러 주세요.', 3600); return; }
-        }
+        if (await this.share()) return;
       }
-      if (IA.on) { toast('앱 안에서는 바로 보낼 수 없어요. 다른 브라우저로 연 뒤 다시 눌러 주세요.', 4600); return; }
+      if (HO.can()) { await HO.go(1); return; }
     } else if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
       try {
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': this.prep() })]);
-        toast('카드 그림을 복사했어요. 카카오톡 대화방에 붙여 넣으세요(' + this.paste + ').', 5200); return;
+        toast('카드 그림을 복사했어요. 카카오톡 대화방에 붙여 넣으세요(' + this.paste + ').', 5200); HO.close(); return;
       } catch (e) { /* 저장으로 넘어간다 */ }
     }
     download(await this.prep(), this.name);
-    toast('그림으로 저장했어요. 카카오톡 대화방에서 사진으로 보내 주세요.', 4600);
+    toast('그림으로 저장했어요. 카카오톡 대화방에서 사진으로 보내 주세요.', 4600); HO.close();
   },
   paste: /Mac/i.test(UA) ? '⌘V' : 'Ctrl+V'
 };
 function initShare() {
   const b = $('btnKko');
-  $('kkoHow').textContent = KSH.touch() ? '카카오톡 공유는 카드 그림을 사진으로 보내요. 공유 창에서 카카오톡을 고르세요.' : '카카오톡 공유를 누르면 카드 그림이 복사돼요. 대화방에 ' + KSH.paste + '로 붙여 넣으세요.';
-  const ready = () => { KSH.prep().catch(() => { /* 누를 때 다시 */ }); };
+  const move = KSH.touch() && !KSH.canSend() && HO.can();   /* 여기서는 못 보낸다 → 크롬으로 */
+  const save = HO.saveBy(), opens = ' 작업한 내용 그대로 ' + josa(HO.where(), '이', '가') + ' 열려요.';
+  $('kkoHow').textContent = move && save === 'move' ? '이 화면에서는 그림을 바로 저장하거나 보낼 수 없어요. 어느 단추를 눌러도' + opens : move ? '이 화면에서는 그림을 바로 보낼 수 없어요. 카카오톡 공유를 누르면' + opens
+    : save === 'move' ? '이 화면에서는 그림을 바로 저장할 수 없어요. 그림 저장을 누르면' + opens : save === 'share' ? '그림 저장을 누르고 공유 창에서 「이미지 저장」을 고르세요. 카카오톡 공유는 카카오톡을 고르면 돼요.' : KSH.touch() ? '카카오톡 공유는 카드 그림을 사진으로 보내요. 공유 창에서 카카오톡을 고르세요.' : '카카오톡 공유를 누르면 카드 그림이 복사돼요. 대화방에 ' + KSH.paste + '로 붙여 넣으세요.';
+  const ready = () => { (move ? HO.make(1) : KSH.prep()).catch(() => { /* 누를 때 다시 */ }); };
   b.addEventListener('pointerdown', ready);
+  $('btnSave').addEventListener('pointerdown', () => { if (save !== 'here') (save === 'move' ? HO.make(2) : KSH.prep()).catch(() => { /* 누를 때 다시 */ }); });
   b.addEventListener('click', async () => { b.disabled = true; try { await KSH.click(); } catch (e) { toast('그림을 만들지 못했어요. 다시 눌러 주세요.', 3600); (window.__errs = window.__errs || []).push(String(e)); } b.disabled = false; });
   if (window.IntersectionObserver && KSH.touch()) new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) ready(); }).observe(b);
+}
+
+/* ════════════════════════════════════════════════════════════
+   작업한 내용을 들고 크롬으로 옮기기
+   · 네이버·카카오톡 앱 안 화면이나 그림 공유가 없는 브라우저에서 「카카오톡 공유」를 누르면 쓴다.
+     파일 저장이 막힌 앱 안에서 「그림 저장」을 눌러도 같다. k = 1 공유하러 · 2 저장하러 · 0 그냥 옮김
+   · 저장 공간은 브라우저마다 따로라서, 작업한 내용을 줄여 주소 뒤(#w=…)에 붙여 넘긴다.
+     # 뒤는 서버로 가지 않고, 옮겨 간 쪽에서는 광고 코드를 부르기 전에 읽자마자 주소에서 지운다
+   · 안드로이드 intent 주소는 마지막 #Intent; 앞까지를 열 주소로 읽으므로 #w=… 가 그대로 남는다
+   · 공유 창은 손으로 누른 직후에만 열리므로, 옮겨 간 뒤 한 번 더 누를 큰 단추를 보여 준다
+   ════════════════════════════════════════════════════════════ */
+const REAL_CHROME = IA.android ? /Chrome\/\d/.test(UA) && !/SamsungBrowser|EdgA|OPR|OPT\/|Whale|YaBrowser|MiuiBrowser|UCBrowser|HuaweiBrowser|VivoBrowser|DuckDuckGo/i.test(UA) : /CriOS/.test(UA);
+const HO = {
+  url: '', sig: '', t: 0, main: null, fine: null,
+  /* 이미 크롬이면 옮겨도 똑같다. 앱 안이거나 글 속 칸(iframe)이면 옮길 만하다 */
+  can: () => (IA.android || IA.ios) && (IA.on || window.top !== window.self || !REAL_CHROME),
+  /* 그림 저장을 어떻게 할까 — here 바로 저장 · share 아이폰 공유 창의 「이미지 저장」 · move 크롬으로 */
+  saveBy() { return !IA.on || !this.can() ? 'here' : IA.ios && !IA.kakao && !IA.line && KSH.canSend() ? 'share' : 'move'; },
+  where: () => IA.kakao || IA.line ? '다른 브라우저' : '크롬',
+  open(u) { location.href = u; },
+
+  /* ── 담기 ── */
+  pack(k) {
+    const s = {}; Object.keys(ST).forEach(x => { s[x] = ST[x]; });
+    return JSON.stringify({ v: 1, k: k || 0, s, o: ST.tab === 'one' || ST.tab === 'reply' ? OUT.map(x => x.text) : [], i: SEL });
+  },
+  async make(k) {
+    const p = this.pack(k); if (this.sig === p && this.url) return this.url;
+    const u = location.href.split('#')[0] + '#w=' + await this.enc(p); this.sig = p; this.url = u; return u;
+  },
+  async enc(t) {
+    const raw = new TextEncoder().encode(t);
+    try { return 'd' + b64u(await through(new CompressionStream('deflate'), raw)); } catch (e) { return 'p' + b64u(raw); }
+  },
+  async dec(c) {
+    const b = unb64u(c.slice(1)); return new TextDecoder().decode(c[0] === 'd' ? await through(new DecompressionStream('deflate'), b) : b);
+  },
+
+  /* ── 옮기기 ── 옮겨 간 쪽에서는 누르던 단추(공유·저장)부터 보여 준다 */
+  async go(k) {
+    const url = await this.make(k), u = externalUrl(url) || 'googlechromes://' + url.replace(/^https?:\/\//i, '');
+    toast('작업한 내용을 담아 ' + josa(this.where(), '을', '를') + ' 열어요.', 3000);
+    clearTimeout(this.t); this.t = setTimeout(() => { if (!document.hidden) this.help(url, k); }, 2600);
+    this.open(u);
+  },
+  /* 안 열렸을 때 — 주소에 작업 내용이 들어 있으니 어디에 붙여 넣어도 이어진다 */
+  help(url, k, copied) {
+    const copy = () => copyAddr(url, () => this.help(url, k, true));
+    this.sheet({
+      ic: '🧭', h: copied ? '주소를 복사했어요' : josa(this.where(), '이', '가') + ' 열리지 않았나요?',
+      p: '작업한 내용은 <b>주소 안에 담아</b> 두었어요. 붙여 넣어 열면 고른 인사말과 카드가 그대로 나와요.',
+      li: (copied ? [] : ['아래 <b>주소 복사</b>를 누르세요.']).concat([IA.ios ? '<b>크롬</b>이나 <b>사파리</b>를 열고 주소창을 길게 눌러 붙여 넣으세요.' : '<b>크롬</b>을 열고 주소창을 길게 눌러 붙여 넣으세요.', k === 2 ? '열린 화면에서 <b>그림 저장</b>을 누르세요.' : k ? '열린 화면에서 <b>카카오톡 공유</b>를 누르세요.' : '열린 화면에서 하던 일을 이어서 하세요.']),
+      b: copied ? '한 번 더 복사' : '주소 복사', main: copy, f: k === 2 ? '이 화면에서 저장해 보기' : '닫기', fine: k === 2 ? () => saveCard(true) : null
+    });
+  },
+
+  /* ── 도착 ── */
+  take() {
+    const m = /^#w=([dp][\w-]+)$/.exec(location.hash); if (!m) return '';
+    try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) { /* 그대로 둔다 */ }
+    return m[1];
+  },
+  async arrive(code) {
+    let o = null, s = null;
+    try { o = JSON.parse(await this.dec(code)); s = this.clean(o.s); } catch (e) { toast('가져온 내용을 읽지 못했어요. 앞 화면에서 다시 옮겨 주세요.', 4600); AD.init(); return; }
+    /* 이 브라우저에 하던 명단이 있으면 함부로 지우지 않는다 */
+    const old = store('st'), had = ST.rows.length || ST.list.trim(), came = s.rows.length || s.list.trim(); let back = false;
+    if (had && !came) { s.list = ST.list; s.rows = ST.rows; s.mWho = ST.mWho; s.mLen = ST.mLen; }
+    else if (had && JSON.stringify([ST.list, ST.rows]) !== JSON.stringify([s.list, s.rows])) { store('prev', old); back = true; }
+    Object.assign(ST, s); regen(true);
+    if ((ST.tab === 'one' || ST.tab === 'reply') && Array.isArray(o.o)) o.o.slice(0, 3).forEach((t, i) => { if (OUT[i] && typeof t === 'string' && t) OUT[i].text = t.slice(0, 5000); });
+    const n = ST.tab === 'many' ? ST.rows.length : OUT.length; SEL = Number.isInteger(o.i) ? clamp(o.i, 0, Math.max(0, n - 1)) : 0;
+    renderForm(); renderOut(); save();
+    const k = o.k === 1 || o.k === 2 ? o.k : 0;
+    if (this.can() && (k === 2 ? IA.on : k && KSH.touch() && !KSH.canSend())) { this.help(await this.make(k), k); return; }   /* 크롬이 없어 앱 안으로 되돌아왔다 */
+    if (k && CARD_TEXT || back) this.welcome(CARD_TEXT ? k : 0, back); else { toast('작업한 내용을 그대로 가져왔어요.', 3200); AD.init(); }
+  },
+  welcome(k, back) {
+    const see = () => { const c = $(k ? 'imgCard' : 'outCard'); c.scrollIntoView({ block: 'start' }); };
+    this.sheet({
+      ic: '🌅', h: '작업한 내용을 그대로 가져왔어요', p: !k ? '고른 값과 명단이 이어집니다.' : k === 2 ? '아래 단추를 누르면 이 그림이 ' + (KSH.touch() ? '휴대폰에' : '컴퓨터에') + ' 저장돼요.' : KSH.touch() ? '아래 단추를 누르고 공유 창에서 <b>카카오톡</b>을 고르면 이 그림이 사진으로 가요.' : '아래 단추를 누르면 이 그림이 복사돼요. 대화방에 <b>' + KSH.paste + '</b>로 붙여 넣으세요.',
+      li: [], b: k === 2 ? '그림 저장' : k ? '카카오톡 공유' : '이어서 하기', kko: k === 1, main: k ? () => $(k === 2 ? 'btnSave' : 'btnKko').click() : null, f: k ? '그림 먼저 볼게요' : '', fine: see, back
+    });
+    if (k) KSH.prep().then(b => { const p = $('iaPic'); p.src = URL.createObjectURL(b); p.classList.remove('hide'); }, () => { /* 그림 없이 */ });
+  },
+  sheet(o) {
+    $('iaIc').textContent = o.ic; $('iaTitle').textContent = o.h; $('iaDesc').innerHTML = o.p; $('iaPic').classList.add('hide');
+    $('iaSteps').innerHTML = o.li.map(x => '<li>' + x + '</li>').join(''); $('iaSteps').classList.toggle('hide', !o.li.length);
+    $('iaGo2').textContent = o.b; $('iaGo2').classList.toggle('kko', !!o.kko); $('iaStay').textContent = o.f; $('iaStay').classList.toggle('hide', !o.f); $('iaBack').classList.toggle('hide', !o.back);
+    this.main = o.main; this.fine = o.fine; lockInApp(true); $('iaGo2').focus({ preventScroll: true });
+  },
+  close() { if (!document.body.classList.contains('ia-lock')) return; lockInApp(false); this.main = this.fine = null; AD.init(); },
+
+  /* 주소로 들어온 값은 아는 것만 받는다(다른 사람이 만든 주소일 수도 있다) */
+  clean(s) {
+    const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '', one = (L, v, d) => L.some(x => x.k === v) ? v : d;
+    const styleFor = (w, v) => { const a = whoOf(w).st.split(' '); return a.indexOf(v) >= 0 ? v : a[0]; };
+    if (!s || typeof s !== 'object') throw new Error('state');
+    const c = s.card && typeof s.card === 'object' ? s.card : {}, st = {}, sv = s.style && typeof s.style === 'object' ? s.style : {};
+    WHO.forEach(w => { if (w.st.split(' ').indexOf(sv[w.k]) >= 0) st[w.k] = sv[w.k]; });
+    return {
+      tab: ['one', 'many', 'reply', 'world'].indexOf(s.tab) >= 0 ? s.tab : 'one', who: one(WHO, s.who, 'biz'), when: one(WHEN, s.when, ST.when), style: st, len: one(LEN, s.len, 3),
+      want: Array.isArray(s.want) ? s.want.filter((k, i) => WANT.some(x => x.k === k) && s.want.indexOf(k) === i) : [], name: str(s.name, 200), from: str(s.from, 200), thx: str(s.thx, 500),
+      emo: typeof s.emo === 'boolean' ? s.emo : null, kind: one(KIND, s.kind, 'norm'), seed: Number.isFinite(s.seed) ? s.seed : 1, list: str(s.list, 40000), mWho: one(WHO, s.mWho, 'boss'), mLen: one(LEN.slice(0, 3), s.mLen, 2),
+      rows: Array.isArray(s.rows) ? s.rows.slice(0, 200).filter(r => r && typeof r.text === 'string' && WHO.some(w => w.k === r.who)).map(r => ({ name: str(r.name, 200), who: r.who, style: styleFor(r.who, r.style), text: str(r.text, 5000), flat: str(r.flat, 5000), done: !!r.done })) : [],
+      lang: one(LANGS, s.lang, 'en'), rel: s.rel === 'fr' ? 'fr' : 'biz', card: { theme: one(CARDS, c.theme, 'auto'), title: one(TITLES, c.title, 'auto'), size: one(SIZES, c.size, 'p') }
+    };
+  }
+};
+async function through(tr, bytes) { const w = tr.writable.getWriter(); w.write(bytes).catch(() => { /* 읽는 쪽에서 잡는다 */ }); w.close().catch(() => { /* 같다 */ }); return new Uint8Array(await new Response(tr.readable).arrayBuffer()); }
+function b64u(u) { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function unb64u(t) { return Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); }
+/* 위쪽 띠·저장 완료 카드의 「크롬에서 열기」도 작업한 내용을 들고 간다. 아이폰의 앱 안 띠는 주소 복사 */
+async function goExternal(k) {
+  if (externalUrl()) { HO.go(k); return; }
+  const url = await HO.make(k); copyAddr(url, () => HO.help(url, k, true));
+}
+function initMove() {
+  $('iaGo2').addEventListener('click', () => { if (HO.main) HO.main(); else HO.close(); });
+  $('iaStay').addEventListener('click', () => { const f = HO.fine; HO.close(); if (f) f(); });
+  $('iaBack').addEventListener('click', () => { store('st', store('prev')); location.reload(); });
+  const ready = k => () => { HO.make(k).catch(() => { /* 누를 때 다시 */ }); };
+  $('iaGo').addEventListener('pointerdown', ready(0)); $('doneGo').addEventListener('pointerdown', ready(2));
+  $('iaGo').addEventListener('click', () => goExternal(0)); $('doneGo').addEventListener('click', () => goExternal(2));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(HO.t); });   /* 크롬으로 넘어갔다 */
+  window.addEventListener('hashchange', () => { const c = HO.take(); if (c) { clearTimeout(HO.t); HO.arrive(c); } });
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -1855,21 +2414,16 @@ const DONE = { show: (msg, steps) => AD.done(msg, steps), hide: () => AD.hideDon
 /* ════════════════════════════════════════════════════════════
    시작 — 지난번 고른 값을 되살리고 첫 인사말을 바로 만들어 둔다
    ════════════════════════════════════════════════════════════ */
-function goExternal() {
-  const u = externalUrl();
-  if (u) location.href = u; else { copyAddr(true); iaCopied(); lockInApp(true); }   /* 아이폰은 주소만 복사하고 여는 법을 창으로 보여 준다 */
-}
 function init() {
-  initInApp(); loadState(); initUI(); initShare(); renderForm(); renderCardForm(); regen(true);
-  $('iaGo').addEventListener('click', goExternal); $('iaGo2').addEventListener('click', goExternal); $('doneGo').addEventListener('click', goExternal);
-  $('iaStay').addEventListener('click', () => lockInApp(false));
+  const came = HO.take();                      /* 다른 브라우저에서 들고 온 내용 — 광고 코드보다 먼저 주소에서 지운다 */
+  initInApp(); loadState(); initUI(); initShare(); initMove(); renderForm(); renderCardForm(); regen(true);
   $('iaX').addEventListener('click', () => { document.body.classList.remove('inapp'); try { sessionStorage.setItem('newyear_greeting.iahide', '1'); } catch (e) { /* 무시 */ } });
   const adSync = () => AD.sync();
   window.addEventListener('scroll', adSync, { passive: true }); window.addEventListener('resize', adSync);
   document.addEventListener('focusin', adSync); document.addEventListener('focusout', () => setTimeout(adSync, 60));
   $('anchorX').addEventListener('click', () => { AD.closed = true; AD.sync(); });
   if (IA.on) $('doneInapp').classList.remove('hide');
-  AD.init();
+  if (came) HO.arrive(came); else AD.init();   /* 창이 떠 있는 동안에는 광고를 부르지 않는다(닫을 때 부른다) */
 }
 window.addEventListener('error', e => { (window.__errs = window.__errs || []).push(String(e.message)); });
 init();
