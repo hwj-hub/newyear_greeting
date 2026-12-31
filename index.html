@@ -1926,11 +1926,12 @@ function renderCardForm() {
   chips('titles', TITLES, tt); chips('sizes', SIZES, ST.card.size);
 }
 const cardName = () => 'newyear_greeting_' + (ST.card.size === 's' ? 'square' : 'card') + '.png';
+async function saveFile() { await loadFont(); const cv = drawCard(document.createElement('canvas'), CARD_TEXT, 1), b = await canvasBlob(cv); download(b, cardName()); window.__lastSave = { size: b.size, w: cv.width, h: cv.height }; }
 async function saveCard(here) {
   const by = here ? 'here' : HO.saveBy();
   if (by === 'share' && await KSH.share()) return;
   if (by !== 'here') { await HO.go(2); return; }   /* 앱이 저장을 막는다 → 작업한 내용을 들고 크롬에서 저장 */
-  await loadFont(); const cv = drawCard(document.createElement('canvas'), CARD_TEXT, 1); const b = await canvasBlob(cv); download(b, cardName()); window.__lastSave = { size: b.size, w: cv.width, h: cv.height };
+  await saveFile();
   HO.close(); $('doneT').textContent = IA.on ? '그림을 만들었어요' : '저장했어요';
   if (IA.on) { DONE.show('새해 인사 카드 그림을 만들어 저장을 요청했어요.', ['저장 알림이 안 보이면 앱이 막은 거예요. 아래 단추로 옮겨 다시 저장하세요.']); return; }
   DONE.show('새해 인사 카드를 그림으로 저장했어요.', IA.ios ? ['저장된 그림은 <b>파일</b> 앱의 다운로드에 있어요.', '공유 단추로 사진첩에 옮기거나 대화방에 바로 보내세요.'] : ['저장된 그림은 <b>다운로드</b> 폴더에 있어요.', '대화방이나 문자에서 <b>사진 첨부</b>로 보내세요.']);
@@ -2125,7 +2126,9 @@ const KSH = {
     try { await navigator.share({ files: [this.file(b)] }); this.no = 0; HO.close(); return true; }
     catch (e) {
       if (e && e.name === 'AbortError') return true;                                  /* 사용자가 닫음 */
-      if (e && e.name === 'NotAllowedError' && !this.no++) { toast('그림이 준비됐어요. 한 번 더 눌러 주세요.', 3600); return true; }
+      /* 손으로 누른 때가 살아 있는데도 막혔으면 이 앱·글 속 칸이 공유를 막은 것이다 → 다시 누르게 하지 않고 바로 크롬으로 */
+      const blocked = HO.can() && navigator.userActivation && navigator.userActivation.isActive;
+      if (e && e.name === 'NotAllowedError' && !blocked && !this.no++) { toast('그림이 준비됐어요. 한 번 더 눌러 주세요.', 3600); return true; }
       return false;
     }
   },
@@ -2166,7 +2169,8 @@ function initShare() {
    · 저장 공간은 브라우저마다 따로라서, 작업한 내용을 줄여 주소 뒤(#w=…)에 붙여 넘긴다.
      # 뒤는 서버로 가지 않고, 옮겨 간 쪽에서는 광고 코드를 부르기 전에 읽자마자 주소에서 지운다
    · 안드로이드 intent 주소는 마지막 #Intent; 앞까지를 열 주소로 읽으므로 #w=… 가 그대로 남는다
-   · 공유 창은 손으로 누른 직후에만 열리므로, 옮겨 간 뒤 한 번 더 누를 큰 단추를 보여 준다
+   · 크롬은 누르는 그 순간에 부른다(기다렸다 부르면 손으로 누른 것으로 쳐 주지 않는 앱이 있다). 담을 주소는 손이 닿을 때 만들어 둔다
+   · 저장은 안드로이드 크롬에 닿자마자 저절로 시작한다. 공유 창은 손으로 누른 직후에만 열리므로 한 번 더 누를 큰 단추를 보여 준다
    ════════════════════════════════════════════════════════════ */
 const REAL_CHROME = IA.android ? /Chrome\/\d/.test(UA) && !/SamsungBrowser|EdgA|OPR|OPT\/|Whale|YaBrowser|MiuiBrowser|UCBrowser|HuaweiBrowser|VivoBrowser|DuckDuckGo/i.test(UA) : /CriOS/.test(UA);
 const HO = {
@@ -2176,7 +2180,14 @@ const HO = {
   /* 그림 저장을 어떻게 할까 — here 바로 저장 · share 아이폰 공유 창의 「이미지 저장」 · move 크롬으로 */
   saveBy() { return !IA.on || !this.can() ? 'here' : IA.ios && !IA.kakao && !IA.line && KSH.canSend() ? 'share' : 'move'; },
   where: () => IA.kakao || IA.line ? '다른 브라우저' : '크롬',
-  open(u) { location.href = u; },
+  open(u) {
+    /* 글 속 칸(iframe) — 진짜 크롬이면 새 탭으로, 앱 안이면 바깥 화면에서 부른다 */
+    if (window.top !== window.self) {
+      if (REAL_CHROME && !IA.on) { window.open(u, '_blank', 'noopener'); return; }
+      try { window.top.location.href = u; return; } catch (e) { /* 막히면 이 칸에서 */ }
+    }
+    location.href = u;
+  },
 
   /* ── 담기 ── */
   pack(k) {
@@ -2187,6 +2198,12 @@ const HO = {
     const p = this.pack(k); if (this.sig === p && this.url) return this.url;
     const u = location.href.split('#')[0] + '#w=' + await this.enc(p); this.sig = p; this.url = u; return u;
   },
+  /* 기다리지 않고 바로 쓸 주소 — 미리 만들어 둔 것, 없으면 줄이지 않고 담는다. 너무 길면(긴 명단) 빈 값 */
+  quick(k) {
+    const p = this.pack(k); if (this.sig === p && this.url) return this.url;
+    const raw = new TextEncoder().encode(p); if (raw.length > 6000) return '';
+    this.sig = p; this.url = location.href.split('#')[0] + '#w=p' + b64u(raw); return this.url;
+  },
   async enc(t) {
     const raw = new TextEncoder().encode(t);
     try { return 'd' + b64u(await through(new CompressionStream('deflate'), raw)); } catch (e) { return 'p' + b64u(raw); }
@@ -2195,12 +2212,16 @@ const HO = {
     const b = unb64u(c.slice(1)); return new TextDecoder().decode(c[0] === 'd' ? await through(new DecompressionStream('deflate'), b) : b);
   },
 
-  /* ── 옮기기 ── 옮겨 간 쪽에서는 누르던 단추(공유·저장)부터 보여 준다 */
-  async go(k) {
-    const url = await this.make(k), u = externalUrl(url) || 'googlechromes://' + url.replace(/^https?:\/\//i, '');
-    toast('작업한 내용을 담아 ' + josa(this.where(), '을', '를') + ' 열어요.', 3000);
-    clearTimeout(this.t); this.t = setTimeout(() => { if (!document.hidden) this.help(url, k); }, 2600);
+  /* ── 옮기기 ── 누른 그 자리에서 곧바로 부른다. async 로 바꾸거나 앞에 await 를 넣지 말 것 */
+  go(k) {
+    const url = this.quick(k); if (url) { this.leave(url, k); return Promise.resolve(); }
+    return this.make(k).then(u => this.leave(u, k));
+  },
+  leave(url, k) {
+    const framed = REAL_CHROME && !IA.on, u = framed ? url : externalUrl(url) || 'googlechromes://' + url.replace(/^https?:\/\//i, '');
     this.open(u);
+    toast('작업한 내용을 담아 ' + josa(this.where(), '을', '를') + ' 열어요.', 3000);
+    clearTimeout(this.t); this.t = setTimeout(() => { if (!document.hidden && !framed) this.help(url, k); }, 2600);
   },
   /* 안 열렸을 때 — 주소에 작업 내용이 들어 있으니 어디에 붙여 넣어도 이어진다 */
   help(url, k, copied) {
@@ -2208,7 +2229,7 @@ const HO = {
     this.sheet({
       ic: '🧭', h: copied ? '주소를 복사했어요' : josa(this.where(), '이', '가') + ' 열리지 않았나요?',
       p: '작업한 내용은 <b>주소 안에 담아</b> 두었어요. 붙여 넣어 열면 고른 인사말과 카드가 그대로 나와요.',
-      li: (copied ? [] : ['아래 <b>주소 복사</b>를 누르세요.']).concat([IA.ios ? '<b>크롬</b>이나 <b>사파리</b>를 열고 주소창을 길게 눌러 붙여 넣으세요.' : '<b>크롬</b>을 열고 주소창을 길게 눌러 붙여 넣으세요.', k === 2 ? '열린 화면에서 <b>그림 저장</b>을 누르세요.' : k ? '열린 화면에서 <b>카카오톡 공유</b>를 누르세요.' : '열린 화면에서 하던 일을 이어서 하세요.']),
+      li: (copied ? [] : ['아래 <b>주소 복사</b>를 누르세요.']).concat([IA.ios ? '<b>크롬</b>이나 <b>사파리</b>를 열고 주소창을 길게 눌러 붙여 넣으세요.' : '<b>크롬</b>을 열고 주소창을 길게 눌러 붙여 넣으세요.', k === 2 ? (IA.android ? '열린 화면에서 그림이 저절로 저장돼요.' : '열린 화면에서 <b>그림 저장</b>을 누르세요.') : k ? '열린 화면에서 <b>카카오톡 공유</b>를 누르세요.' : '열린 화면에서 하던 일을 이어서 하세요.']),
       b: copied ? '한 번 더 복사' : '주소 복사', main: copy, f: k === 2 ? '이 화면에서 저장해 보기' : '닫기', fine: k === 2 ? () => saveCard(true) : null
     });
   },
@@ -2236,11 +2257,13 @@ const HO = {
   },
   welcome(k, back) {
     const see = () => { const c = $(k ? 'imgCard' : 'outCard'); c.scrollIntoView({ block: 'start' }); };
+    /* 안드로이드 크롬은 손으로 누르지 않아도 첫 저장을 받아 준다 → 기다리게 하지 않는다. 안 됐을 때를 위해 단추는 남긴다 */
+    const auto = k === 2 && IA.android && !IA.on;
     this.sheet({
-      ic: '🌅', h: '작업한 내용을 그대로 가져왔어요', p: !k ? '고른 값과 명단이 이어집니다.' : k === 2 ? '아래 단추를 누르면 이 그림이 ' + (KSH.touch() ? '휴대폰에' : '컴퓨터에') + ' 저장돼요.' : KSH.touch() ? '아래 단추를 누르고 공유 창에서 <b>카카오톡</b>을 고르면 이 그림이 사진으로 가요.' : '아래 단추를 누르면 이 그림이 복사돼요. 대화방에 <b>' + KSH.paste + '</b>로 붙여 넣으세요.',
-      li: [], b: k === 2 ? '그림 저장' : k ? '카카오톡 공유' : '이어서 하기', kko: k === 1, main: k ? () => $(k === 2 ? 'btnSave' : 'btnKko').click() : null, f: k ? '그림 먼저 볼게요' : '', fine: see, back
+      ic: '🌅', h: auto ? '카드 그림을 저장하고 있어요' : '작업한 내용을 그대로 가져왔어요', p: auto ? '<b>다운로드</b> 폴더에 들어가요. 저장 알림이 안 보이면 아래 단추를 누르세요.' : !k ? '고른 값과 명단이 이어집니다.' : k === 2 ? '아래 단추를 누르면 이 그림이 ' + (KSH.touch() ? '휴대폰에' : '컴퓨터에') + ' 저장돼요.' : KSH.touch() ? '아래 단추를 누르고 공유 창에서 <b>카카오톡</b>을 고르면 이 그림이 사진으로 가요.' : '아래 단추를 누르면 이 그림이 복사돼요. 대화방에 <b>' + KSH.paste + '</b>로 붙여 넣으세요.',
+      li: [], b: auto ? '다시 저장' : k === 2 ? '그림 저장' : k ? '카카오톡 공유' : '이어서 하기', kko: k === 1, main: k ? () => $(k === 2 ? 'btnSave' : 'btnKko').click() : null, f: auto ? '닫기' : k ? '그림 먼저 볼게요' : '', fine: see, back
     });
-    if (k) KSH.prep().then(b => { const p = $('iaPic'); p.src = URL.createObjectURL(b); p.classList.remove('hide'); }, () => { /* 그림 없이 */ });
+    if (k) KSH.prep().then(b => { const p = $('iaPic'); p.src = URL.createObjectURL(b); p.classList.remove('hide'); if (auto) saveFile(); }, () => { /* 그림 없이 */ });
   },
   sheet(o) {
     $('iaIc').textContent = o.ic; $('iaTitle').textContent = o.h; $('iaDesc').innerHTML = o.p; $('iaPic').classList.add('hide');
